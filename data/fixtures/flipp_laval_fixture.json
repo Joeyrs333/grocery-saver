@@ -1,0 +1,561 @@
+{
+  "fixture_note": "Labelled offline Laval H7X Flipp snapshot for 2026-12-10 shopping date",
+  "queries": {
+    "poulet": {
+      "normalized_query": "poulet",
+      "items": [
+        {
+          "id": 900101,
+          "flyer_item_id": 900101,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Poitrines de poulet frais désossées et sans peau",
+          "current_price": 4.99,
+          "original_price": 7.99,
+          "pre_price_text": null,
+          "post_price_text": "/lb - 11,00$/kg",
+          "sale_story": "Lim. 4 par client",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_poulet_900101.jpg",
+          "_L1": "Food, Beverages & Tobacco",
+          "_L2": "Meat & Poultry"
+        },
+        {
+          "id": 900102,
+          "flyer_item_id": 900102,
+          "flyer_id": 8251002,
+          "merchant_id": 102,
+          "merchant_name": "Metro",
+          "name": "Pilons de poulet frais avec os",
+          "current_price": 2.49,
+          "original_price": 4.49,
+          "pre_price_text": null,
+          "post_price_text": "/lb",
+          "sale_story": "Prix de la semaine",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/metro_pilons_900102.jpg",
+          "_L1": "Food, Beverages & Tobacco",
+          "_L2": "Meat & Poultry"
+        },
+        {
+          "id": 900103,
+          "flyer_item_id": 900103,
+          "flyer_id": 8251003,
+          "merchant_id": 103,
+          "merchant_name": "Maxi",
+          "name": "Nourriture pour chat au poulet Whiskas 1.5 kg",
+          "current_price": 6.99,
+          "original_price": 8.99,
+          "pre_price_text": null,
+          "post_price_text": null,
+          "sale_story": "Spécial animalerie",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/whiskas_900103.jpg",
+          "_L1": "Pet Supplies",
+          "_L2": "Cat Food"
+        },
+        {
+          "id": 900104,
+          "flyer_item_id": 900104,
+          "flyer_id": 8251004,
+          "merchant_id": 104,
+          "merchant_name": "Walmart",
+          "name": "Poitrines de poulet désossées Prime Maple Leaf",
+          "current_price": 5.44,
+          "original_price": 6.99,
+          "pre_price_text": null,
+          "post_price_text": "lb",
+          "sale_story": "Chute de prix",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/walmart_poulet_900104.jpg",
+          "_L1": "Food, Beverages & Tobacco",
+          "_L2": "Food Items"
+        },
+        {
+          "id": 900199,
+          "flyer_item_id": 900199,
+          "flyer_id": 8240000,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Poitrines de poulet frais désossées (expiré)",
+          "current_price": 3.49,
+          "original_price": 7.99,
+          "post_price_text": "/lb",
+          "valid_from": "2026-11-26T05:00:00+00:00",
+          "valid_to": "2026-12-03T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/expired_900199.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "chicken": {
+      "normalized_query": "chicken",
+      "items": [
+        {
+          "id": 900101,
+          "flyer_item_id": 900101,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Poitrines de poulet frais désossées et sans peau",
+          "current_price": 4.99,
+          "original_price": 7.99,
+          "pre_price_text": null,
+          "post_price_text": "/lb - 11,00$/kg",
+          "sale_story": "Lim. 4 par client",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_poulet_900101.jpg",
+          "_L1": "Food, Beverages & Tobacco",
+          "_L2": "Meat & Poultry"
+        }
+      ]
+    },
+    "boeuf hache": {
+      "normalized_query": "boeuf hache",
+      "items": [
+        {
+          "id": 900201,
+          "flyer_item_id": 900201,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Bœuf haché maigre frais | Lean ground beef",
+          "current_price": 4.77,
+          "original_price": 6.49,
+          "post_price_text": "/lb - 10,52$/kg",
+          "sale_story": "Rabais vedette",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_beef_900201.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 900202,
+          "flyer_item_id": 900202,
+          "flyer_id": 8251005,
+          "merchant_id": 105,
+          "merchant_name": "Provigo",
+          "name": "Bœuf haché extra-maigre | Extra lean ground beef",
+          "current_price": 5.99,
+          "original_price": 8.49,
+          "post_price_text": "/lb",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/provigo_beef_900202.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "porc": {
+      "normalized_query": "porc",
+      "items": [
+        {
+          "id": 900301,
+          "flyer_item_id": 900301,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Filet de porc frais | Pork tenderloin",
+          "current_price": 3.99,
+          "original_price": 5.99,
+          "post_price_text": "/lb",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_pork_900301.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "saumon": {
+      "normalized_query": "saumon",
+      "items": [
+        {
+          "id": 900401,
+          "flyer_item_id": 900401,
+          "flyer_id": 8251002,
+          "merchant_id": 102,
+          "merchant_name": "Metro",
+          "name": "Filet de saumon atlantique frais",
+          "current_price": 9.99,
+          "original_price": 13.99,
+          "post_price_text": "/lb",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/metro_salmon_900401.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "oeufs": {
+      "normalized_query": "oeufs",
+      "items": [
+        {
+          "id": 900501,
+          "flyer_item_id": 900501,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Œufs gros Fermes Burnbrae 12 un",
+          "current_price": 2.99,
+          "original_price": 4.29,
+          "sale_story": "Lim. 4",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_eggs_900501.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 900502,
+          "flyer_item_id": 900502,
+          "flyer_id": 8251003,
+          "merchant_id": 103,
+          "merchant_name": "Maxi",
+          "name": "Œufs gros Sans Nom 12 un",
+          "current_price": 3.49,
+          "original_price": 4.19,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/maxi_eggs_900502.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "lait": {
+      "normalized_query": "lait",
+      "items": [
+        {
+          "id": 900601,
+          "flyer_item_id": 900601,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Lait 2% Natrel 2 L",
+          "current_price": 4.29,
+          "original_price": 5.19,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_milk_900601.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "fromage": {
+      "normalized_query": "fromage",
+      "items": [
+        {
+          "id": 900701,
+          "flyer_item_id": 900701,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Fromage cheddar Black Diamond 400 g",
+          "current_price": 4.44,
+          "original_price": 6.99,
+          "sale_story": "Lim. 4",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_cheddar_900701.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 900702,
+          "flyer_item_id": 900702,
+          "flyer_id": 8251002,
+          "merchant_id": 102,
+          "merchant_name": "Metro",
+          "name": "Fromage mozzarella Selection 400 g",
+          "current_price": 3.99,
+          "original_price": 6.49,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/metro_mozz_900702.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "beurre": {
+      "normalized_query": "beurre",
+      "items": [
+        {
+          "id": 900801,
+          "flyer_item_id": 900801,
+          "flyer_id": 8251004,
+          "merchant_id": 104,
+          "merchant_name": "Walmart",
+          "name": "Beurre salé Lactantia 454 g",
+          "current_price": 4.97,
+          "original_price": 6.49,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/walmart_butter_900801.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "brocoli": {
+      "normalized_query": "brocoli",
+      "items": [
+        {
+          "id": 900901,
+          "flyer_item_id": 900901,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Brocoli 1 un",
+          "current_price": 5.00,
+          "original_price": 2.99,
+          "pre_price_text": "2/",
+          "post_price_text": null,
+          "sale_story": "2 pour 5,00$",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_broc_900901.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "pommes": {
+      "normalized_query": "pommes",
+      "items": [
+        {
+          "id": 901001,
+          "flyer_item_id": 901001,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Pommes Cortland du Québec sac 2 lb",
+          "current_price": 2.99,
+          "original_price": 4.99,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_apples_901001.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "bananes": {
+      "normalized_query": "bananes",
+      "items": [
+        {
+          "id": 901101,
+          "flyer_item_id": 901101,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Bananes jaunes",
+          "current_price": 0.69,
+          "original_price": 0.89,
+          "post_price_text": "/lb",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_bananas_901101.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "riz": {
+      "normalized_query": "riz",
+      "items": [
+        {
+          "id": 901201,
+          "flyer_item_id": 901201,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Riz blanc basmati Dainty 2 kg",
+          "current_price": 4.99,
+          "original_price": 6.99,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_rice_901201.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "pates": {
+      "normalized_query": "pates",
+      "items": [
+        {
+          "id": 901301,
+          "flyer_item_id": 901301,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Pâtes alimentaires Barilla 900 g",
+          "current_price": 1.99,
+          "original_price": 3.29,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_pasta_901301.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    "yogourt_tofu_lentilles_legumes": {
+      "normalized_query": "yogourt",
+      "items": [
+        {
+          "id": 901401,
+          "flyer_item_id": 901401,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Yogourt grec nature 0% Liberté 750 g",
+          "current_price": 4.49,
+          "original_price": 5.99,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_yogurt_901401.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901402,
+          "flyer_item_id": 901402,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Tofu ferme Sunrise 350 g",
+          "current_price": 2.49,
+          "original_price": 3.49,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_tofu_901402.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901403,
+          "flyer_item_id": 901403,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Carottes du Québec sac 2 lb",
+          "current_price": 1.49,
+          "original_price": 2.49,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_carrots_901403.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901404,
+          "flyer_item_id": 901404,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Pommes de terre blanches du Québec sac 5 lb",
+          "current_price": 2.49,
+          "original_price": 4.49,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_potatoes_901404.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901405,
+          "flyer_item_id": 901405,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Sauce tomate Primo 680 ml",
+          "current_price": 1.49,
+          "original_price": 2.29,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_tomatosauce_901405.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901406,
+          "flyer_item_id": 901406,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Pain de blé entier 675 g",
+          "current_price": 2.49,
+          "original_price": 3.49,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_bread_901406.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901407,
+          "flyer_item_id": 901407,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Poivrons rouges doux",
+          "current_price": 1.99,
+          "original_price": 3.99,
+          "post_price_text": "/lb",
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_peppers_901407.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901408,
+          "flyer_item_id": 901408,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Épinards frais 227 g",
+          "current_price": 2.99,
+          "original_price": 3.99,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_spinach_901408.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901409,
+          "flyer_item_id": 901409,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Pois chiches en conserve 540 ml",
+          "current_price": 1.29,
+          "original_price": 1.99,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_chickpeas_901409.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901410,
+          "flyer_item_id": 901410,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Sardines en conserve 106 g",
+          "current_price": 1.49,
+          "original_price": 2.19,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_sardines_901410.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 901411,
+          "flyer_item_id": 901411,
+          "flyer_id": 8251001,
+          "merchant_id": 101,
+          "merchant_name": "Super C",
+          "name": "Beurre d'arachide crémeux Kraft 1 kg",
+          "current_price": 4.99,
+          "original_price": 6.99,
+          "valid_from": "2026-12-10T05:00:00+00:00",
+          "valid_to": "2026-12-17T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/superc_pb_901411.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    }
+  }
+}

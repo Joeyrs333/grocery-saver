@@ -1,0 +1,304 @@
+# Grocery Saver configuration — Laval, Québec (centred on H7X / Sainte-Dorothée)
+# Relative paths are resolved from the project root so CLI and cron runs behave identically.
+
+location:
+  postal_code: "H7X 4C9"
+  city: "Laval"
+  province: "QC"
+  timezone: "America/Toronto"
+
+# Explicit date YYYY-MM-DD, "today" (active flyers today in America/Toronto), or "auto_thursday".
+planned_shopping_date: "today"
+
+paths:
+  db_path: "state/grocery_saver.duckdb"
+  demo_db_path: "state/grocery_saver_demo.duckdb"
+  lock_path: "state/grocery_saver.lock"
+  output_dir: "output"
+  pantry_file: "data/pantry.yaml"
+  baselines_file: "data/fruiterie_baselines.csv"
+  nutrients_file: "data/nutrients.csv"
+  fixtures_dir: "data/fixtures"
+
+search_terms:
+  - "poulet"
+  - "chicken"
+  - "bœuf haché"
+  - "ground beef"
+  - "porc"
+  - "saumon"
+  - "œufs"
+  - "eggs"
+  - "lait"
+  - "fromage"
+  - "beurre"
+  - "brocoli"
+  - "pommes"
+  - "bananes"
+  - "riz"
+  - "pâtes"
+  - "carottes"
+  - "oignons"
+  - "patates"
+  - "yogourt"
+  - "tofu"
+  - "lentilles"
+
+household:
+  size: 2
+  # CAD weekly budget (165.00 CAD = 16500 cents)
+  cad_budget: "165.00"
+  # Daily per-person reference macro targets (multiplied per member below)
+  daily_macro_targets_per_person:
+    calories_kcal: 2150
+    protein_g: 130
+    fat_g: 70
+    carbs_g: 245
+    tolerance_pct:
+      calories: 10.0
+      protein: 12.0
+      fat: 15.0
+      carbs: 15.0
+  # Optional per-person scaling multipliers so household members with different
+  # calorie/macro needs are proportioned accurately (sum of multipliers = 2.00).
+  members:
+    - name: "Membre 1"
+      scale_multiplier: 1.15
+    - name: "Membre 2"
+      scale_multiplier: 0.85
+  allergies:
+    - "peanuts"
+    - "arachides"
+    - "tree_nuts"
+  dislikes:
+    - "sardines"
+  memberships:
+    pc_optimum: true
+    moi: false
+    costco_member: false
+  school_days:
+    - "Mon"
+    - "Tue"
+    - "Wed"
+    - "Thu"
+    - "Fri"
+  packable_lunches: true
+  max_cooking_sessions: 2
+
+freshness:
+  baseline_max_age_days: 30
+  flyer_grace_days: 0
+  history_lookback_days: 90
+  stock_up_threshold_pct: 110
+
+optimizer:
+  # Minimum verified checkout savings (in CAD cents) required to recommend a 2-store split.
+  two_store_split_min_savings_cents: 1000
+  # Default expected pack/purchasing increments for loose produce & variable-weight meats (grams)
+  default_variable_weight_increments_g:
+    meat: 454
+    fish: 454
+    produce: 250
+    default: 250
+
+http:
+  user_agent: "GrocerySaverLaval/0.1 (+https://github.com/local/grocery-saver; self-hosted-noncommercial)"
+  timeout_seconds: 12.0
+  max_retries: 2
+  min_interval_per_host_seconds: 0.6
+
+llm:
+  # Local OpenAI-compatible server (e.g., llama.cpp llama-server or Ollama /v1).
+  # Overridden by env vars LLM_BASE_URL and LLM_MODEL if set.
+  base_url: "http://127.0.0.1:8080/v1"
+  model: "qwen2.5-7b-instruct"
+  api_key_env: "LLM_API_KEY"
+  timeout_seconds: 45.0
+  temperature: 0.2
+  max_revisions: 2
+
+branches:
+  - branch_id: "superc_ste_dorothee"
+    banner: "Super C"
+    name: "Super C Ste-Dorothée"
+    address: "1110, rue Desserte Ouest (Autoroute Chomedey), Laval, QC"
+    postal_code: "H7X 4C9"
+    # Live store_id unverified because superc.ca search is protected by Cloudflare (403).
+    store_id: null
+    catalog_adapter: "superc"
+    enabled: true
+    local_laval: true
+
+  - branch_id: "metro_samson"
+    banner: "Metro"
+    name: "Metro Denigil Sainte-Dorothée"
+    address: "555, boul. Samson Ouest, Laval, QC"
+    postal_code: "H7X 1J5"
+    store_id: null
+    catalog_adapter: "metro"
+    enabled: true
+    local_laval: true
+
+  - branch_id: "maxi_cure_labelle"
+    banner: "Maxi"
+    name: "Maxi Laval Curé-Labelle"
+    address: "444, boul. Curé-Labelle, Laval, QC"
+    postal_code: "H7P 2P1"
+    store_id: null
+    catalog_adapter: "maxi"
+    enabled: true
+    local_laval: true
+    price_match_policy:
+      enabled: true
+      max_qty_per_item: 4
+      eligible_competitors:
+        - "Super C"
+        - "Metro"
+        - "Walmart"
+        - "IGA"
+        - "Provigo"
+        - "Adonis"
+      allow_private_label_staples:
+        - "eggs_whole_raw"
+        - "butter_salted"
+        - "butter_unsalted"
+        - "potatoes_raw"
+
+  - branch_id: "provigo_le_corbusier"
+    banner: "Provigo"
+    name: "Provigo Laval Le Corbusier"
+    address: "1600, boul. Le Corbusier, Laval, QC"
+    postal_code: "H7S 1Y9"
+    store_id: null
+    catalog_adapter: "provigo"
+    enabled: true
+    local_laval: true
+
+  - branch_id: "pa_samson_laval"
+    banner: "Supermarché PA"
+    name: "Supermarché PA Samson Laval"
+    address: "4600, boul. Samson, Laval, QC"
+    postal_code: "H7W 2H1"
+    store_id: "pa-samson-laval"
+    catalog_adapter: "supermarche_pa"
+    enabled: true
+    local_laval: true
+
+  - branch_id: "fruiterie_440_terrebonne"
+    banner: "Fruiterie 440"
+    name: "Fruiterie 440 Terrebonne (site officiel)"
+    address: "1570, Chemin Gascon, Terrebonne, QC"
+    postal_code: "J6X 3A2"
+    store_id: "f440-terrebonne"
+    catalog_adapter: "fruiterie_440"
+    enabled: true
+    local_laval: false
+
+  - branch_id: "marche_440_laval"
+    banner: "Marché 440"
+    name: "Marché 440 Laval (Cosmodôme - baseline manuel)"
+    address: "2888, av. du Cosmodôme, Laval, QC"
+    postal_code: "H7T 3B3"
+    store_id: "marche-440-laval"
+    catalog_adapter: "csv_baseline"
+    enabled: true
+    local_laval: true
+
+  - branch_id: "walmart_laval"
+    banner: "Walmart"
+    name: "Walmart Laval Ouest (#3189)"
+    address: "700, autoroute Chomedey Ouest, Laval, QC"
+    postal_code: "H7X 3S9"
+    store_id: "3189"
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "iga_ste_dorothee"
+    banner: "IGA"
+    name: "IGA extra Sainte-Dorothée"
+    address: "585, boul. Samson Ouest, Laval, QC"
+    postal_code: "H7X 1J5"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "mayrand_laval"
+    banner: "Mayrand"
+    name: "Mayrand Entrepôt d'alimentation Laval"
+    address: "3615, autoroute Jean-Noël-Lavoie, Laval, QC"
+    postal_code: "H7P 5P6"
+    store_id: "mayrand-laval"
+    catalog_adapter: "mayrand"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "aubut_laval"
+    banner: "Aubut"
+    name: "Distribution alimentaire Aubut Laval"
+    address: "3975, boul. Saint-Elzéar Ouest, Laval, QC"
+    postal_code: "H7P 4K1"
+    store_id: "aubut-laval"
+    catalog_adapter: "aubut"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "adonis_laval"
+    banner: "Adonis"
+    name: "Marché Adonis Laval"
+    address: "2425, boul. Curé-Labelle, Laval, QC"
+    postal_code: "H7T 1R3"
+    store_id: "adonis-laval"
+    catalog_adapter: "adonis"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "marche_kabul_laval"
+    banner: "Marché Kabul"
+    name: "Marché Kabul Laval"
+    address: "994, boul. Curé-Labelle, Laval, QC"
+    postal_code: "H7V 2V5"
+    store_id: "marche-kabul-laval"
+    catalog_adapter: "marche_kabul"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "euromarche_bellerose_laval"
+    banner: "Euromarché"
+    name: "Euromarché Bellerose Laval"
+    address: "134, boul. Bellerose Est, Laval, QC"
+    postal_code: "H7K 1S7"
+    store_id: "euromarche-bellerose"
+    catalog_adapter: "euromarche"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "club_entrepot_laval"
+    banner: "Club Entrepôt"
+    name: "Club Entrepôt Laval (sans adhésion)"
+    address: "1005, boul. Curé-Labelle, Laval, QC"
+    postal_code: "H7V 2V7"
+    store_id: "club-entrepot-laval"
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "costco_laval_505"
+    banner: "Costco"
+    name: "Costco Wholesale Laval (#505)"
+    address: "2999, autoroute Laval 440 Ouest, Laval, QC"
+    postal_code: "H7P 5P4"
+    store_id: "505"
+    catalog_adapter: "costco_baseline"
+    enabled: true
+    local_laval: true
+    verified_laval: true

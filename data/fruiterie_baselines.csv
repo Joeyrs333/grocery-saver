@@ -1,0 +1,8 @@
+branch_id,branch_name,banner,product,package_or_unit,price_cad,observed_date,provenance,notes
+marche_440_laval,Marché 440 Laval (Cosmodôme - baseline manuel),Marché 440,Bananes jaunes,$/lb,0.79,2026-12-03,manual_receipt_visit,Rayon fruits et légumes Laval Cosmodôme
+marche_440_laval,Marché 440 Laval (Cosmodôme - baseline manuel),Marché 440,Brocoli couronne,$/un,1.49,2026-12-03,manual_receipt_visit,Vrac couronne moyenne (~300g)
+marche_440_laval,Marché 440 Laval (Cosmodôme - baseline manuel),Marché 440,Carottes du Québec,2 lb,1.99,2026-12-03,manual_receipt_visit,Sac 2 lb Québec
+marche_440_laval,Marché 440 Laval (Cosmodôme - baseline manuel),Marché 440,Pommes de terre blanches,5 lb,2.99,2026-10-15,manual_receipt_visit,Historique >30 jours (test fraîcheur)
+pa_samson_laval,Supermarché PA Samson Laval,Supermarché PA,Riz jasmin blanc,2 kg,5.99,2026-12-05,manual_shelf_check,Tablette épicerie PA Samson
+pa_samson_laval,Supermarché PA Samson Laval,Supermarché PA,Pâtes spaghetti sèches,900 g,2.49,2026-12-05,manual_shelf_check,Tablette pâtes PA Samson
+pa_samson_laval,Supermarché PA Samson Laval,Supermarché PA,Lait 2% Natrel,2 L,4.69,2026-12-05,manual_shelf_check,Comptoir laitier PA Samson

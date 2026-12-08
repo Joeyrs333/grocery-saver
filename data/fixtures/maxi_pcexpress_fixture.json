@@ -1,0 +1,325 @@
+{
+  "storeId": "mx-laval-444",
+  "storeName": "Maxi Laval Curé-Labelle",
+  "results": [
+    {
+      "code": "MX2001",
+      "name": "Poitrines de poulet frais désossées et sans peau",
+      "brand": null,
+      "packageSize": "",
+      "priceUnit": "/lb",
+      "upc": null,
+      "prices": {
+        "regular": 6.49,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2001"
+    },
+    {
+      "code": "MX2002",
+      "name": "Bœuf haché maigre frais",
+      "brand": null,
+      "packageSize": "",
+      "priceUnit": "/lb",
+      "upc": null,
+      "prices": {
+        "regular": 5.99,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2002"
+    },
+    {
+      "code": "MX2003",
+      "name": "Œufs gros Fermes Burnbrae",
+      "brand": "Fermes Burnbrae",
+      "packageSize": "12 un",
+      "upc": "056330001122",
+      "prices": {
+        "regular": 4.29,
+        "promo": 3.79,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2003"
+    },
+    {
+      "code": "MX2004",
+      "name": "Lait 2% Natrel",
+      "brand": "Natrel",
+      "packageSize": "2 L",
+      "upc": "064420001001",
+      "prices": {
+        "regular": 4.89,
+        "promo": null,
+        "pcOptimum": 4.49
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2004"
+    },
+    {
+      "code": "MX2005",
+      "name": "Fromage cheddar Black Diamond",
+      "brand": "Black Diamond",
+      "packageSize": "400 g",
+      "upc": "068200123456",
+      "prices": {
+        "regular": 6.99,
+        "promo": 5.99,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2005"
+    },
+    {
+      "code": "MX2006",
+      "name": "Beurre salé Lactantia",
+      "brand": "Lactantia",
+      "packageSize": "454 g",
+      "upc": "068200222333",
+      "prices": {
+        "regular": 6.49,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "valid_to": "2026-12-17T04:59:59+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2006"
+    },
+    {
+      "code": "MX2007",
+      "name": "Pâtes alimentaires Barilla",
+      "brand": "Barilla",
+      "packageSize": "900 g",
+      "upc": "076808005555",
+      "prices": {
+        "regular": 3.29,
+        "promo": 2.99,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2007"
+    },
+    {
+      "code": "MX2008",
+      "name": "Riz blanc basmati Dainty",
+      "brand": "Dainty",
+      "packageSize": "2 kg",
+      "upc": "058744100200",
+      "prices": {
+        "regular": 6.99,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2008"
+    },
+    {
+      "code": "MX2009",
+      "name": "Brocoli",
+      "brand": null,
+      "packageSize": "1 un",
+      "prices": {
+        "regular": 2.79,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2009"
+    },
+    {
+      "code": "MX2010",
+      "name": "Pommes Cortland du Québec",
+      "brand": null,
+      "packageSize": "2 lb",
+      "prices": {
+        "regular": 4.49,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2010"
+    },
+    {
+      "code": "MX2011",
+      "name": "Bananes jaunes",
+      "brand": null,
+      "packageSize": "",
+      "priceUnit": "/lb",
+      "prices": {
+        "regular": 0.79,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2011"
+    },
+    {
+      "code": "MX2012",
+      "name": "Yogourt grec nature 0% Liberté",
+      "brand": "Liberté",
+      "packageSize": "750 g",
+      "prices": {
+        "regular": 5.79,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2012"
+    },
+    {
+      "code": "MX2013",
+      "name": "Tofu ferme Sunrise",
+      "brand": "Sunrise",
+      "packageSize": "350 g",
+      "prices": {
+        "regular": 3.29,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2013"
+    },
+    {
+      "code": "MX2014",
+      "name": "Carottes du Québec",
+      "brand": null,
+      "packageSize": "2 lb",
+      "prices": {
+        "regular": 2.29,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2014"
+    },
+    {
+      "code": "MX2015",
+      "name": "Pommes de terre blanches du Québec",
+      "brand": null,
+      "packageSize": "5 lb",
+      "prices": {
+        "regular": 3.99,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2015"
+    },
+    {
+      "code": "MX2016",
+      "name": "Sauce tomate Primo",
+      "brand": "Primo",
+      "packageSize": "680 ml",
+      "prices": {
+        "regular": 2.29,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2016"
+    },
+    {
+      "code": "MX2017",
+      "name": "Pain de blé entier Sans Nom",
+      "brand": "Sans Nom",
+      "packageSize": "675 g",
+      "prices": {
+        "regular": 2.79,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2017"
+    },
+    {
+      "code": "MX2018",
+      "name": "Poivrons rouges doux",
+      "brand": null,
+      "packageSize": "",
+      "priceUnit": "/lb",
+      "prices": {
+        "regular": 2.99,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2018"
+    },
+    {
+      "code": "MX2019",
+      "name": "Épinards frais",
+      "brand": null,
+      "packageSize": "227 g",
+      "prices": {
+        "regular": 3.49,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2019"
+    },
+    {
+      "code": "MX2020",
+      "name": "Pois chiches en conserve Sans Nom",
+      "brand": "Sans Nom",
+      "packageSize": "540 ml",
+      "prices": {
+        "regular": 1.49,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "allergenEvidenceComplete": true,
+      "url": "https://www.maxi.ca/fr/p/MX2020"
+    },
+    {
+      "code": "MX2021",
+      "name": "Filet de porc frais",
+      "brand": null,
+      "packageSize": "",
+      "priceUnit": "/lb",
+      "prices": {
+        "regular": 5.99,
+        "promo": null,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.maxi.ca/fr/p/MX2021"
+    }
+  ]
+}

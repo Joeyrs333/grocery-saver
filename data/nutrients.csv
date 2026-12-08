@@ -1,0 +1,86 @@
+ingredient_id,cnf_food_code,cnf_description_en,cnf_description_fr,basis_unit,basis_qty,prep_state,edible_portion_factor,raw_to_cooked_yield_factor,calories_kcal,protein_g,fat_g,carbs_g,fiber_g,sodium_mg,grams_per_unit,grams_per_100ml,allergen_tags,notes
+chicken_breast_boneless_skinless_raw,841,"Chicken, broiler, breast, skinless, boneless, meat, raw","Poulet à griller, poitrine, sans la peau, désossée, viande, crue",g,100,raw,1.00,0.75,120.0,22.50,2.62,0.00,0.00,45.0,175,,poultry,Boneless skinless chicken breast; yield ~0.75 when cooked
+chicken_breast_bone_in_skin_raw,838,"Chicken, broiler, breast, meat and skin, raw","Poulet à griller, poitrine, viande et peau, cru",g,100,raw,0.79,0.75,172.0,20.85,9.25,0.00,0.00,63.0,240,,poultry,Bone-in skin-on chicken breast; ~21% bone/refuse
+chicken_thigh_boneless_skinless_raw,853,"Chicken, broiler, thigh, meat, raw","Poulet à griller, haut de cuisse, viande, cru",g,100,raw,1.00,0.74,121.0,19.66,4.12,0.00,0.00,95.0,110,,poultry,Boneless chicken thigh meat
+chicken_drumstick_bone_in_raw,844,"Chicken, broiler, drumstick, meat and skin, raw","Poulet à griller, pilon, viande et peau, cru",g,100,raw,0.68,0.74,161.0,18.08,9.20,0.00,0.00,106.0,130,,poultry,Bone-in chicken drumstick; ~32% bone refuse
+chicken_whole_raw,560,"Chicken, broiler, meat and skin, raw","Poulet à griller, viande et peau, crues",g,100,raw,0.68,0.73,215.0,18.60,15.06,0.00,0.00,70.0,1800,,poultry,Whole broiler chicken; ~32% bone refuse
+turkey_breast_raw,742,"Turkey, broiler, breast, meat only, raw","Dinde à griller, poitrine, viande seulement, crue",g,100,raw,1.00,0.76,109.0,23.30,1.00,0.00,0.00,41.0,,,poultry,Boneless skinless turkey breast
+ground_beef_extra_lean_raw,4996,"Beef, ground, extra lean, raw","Boeuf, haché, extra maigre, cru",g,100,raw,1.00,0.78,158.0,20.88,7.59,0.00,0.00,64.0,,,beef,Extra-lean ground beef <=10% fat
+ground_beef_lean_raw,2683,"Beef, ground, lean, raw","Boeuf, haché, maigre, cru",g,100,raw,1.00,0.75,207.0,19.57,13.68,0.00,0.00,63.5,,,beef,Lean ground beef <=17% fat
+ground_beef_medium_raw,2690,"Beef, ground, medium, raw","Boeuf, haché, mi-maigre, cru",g,100,raw,1.00,0.72,226.0,18.90,16.10,0.00,0.00,59.0,,,beef,Medium ground beef <=23% fat
+beef_chuck_blade_raw,5946,"Beef, chuck, blade roast, boneless, lean, raw","Boeuf, épaule, rôti de palette, désossé, maigre, cru",g,100,raw,1.00,0.70,147.0,20.56,6.73,0.00,0.00,71.7,,,beef,"Boneless beef blade/stewing chuck, lean"
+pork_loin_chop_raw,1781,"Pork, loin, centre cut (centre chop), bone-in, lean and fat, raw","Porc, longe, milieu (côtelette centre), avec os, maigre et gras, cru",g,100,raw,0.79,0.75,170.0,20.71,9.03,0.00,0.00,55.0,180,,pork,Bone-in pork centre loin chop; ~21% bone
+pork_tenderloin_raw,1931,"Pork, loin, tenderloin, lean, raw","Porc, longe, filet, maigre, cru",g,100,raw,1.00,0.76,107.0,22.20,1.30,0.00,0.00,54.3,450,,pork,Lean pork tenderloin
+pork_shoulder_raw,1813,"Pork, shoulder, whole, lean and fat, raw","Porc, épaule, entière, maigre et gras, cru",g,100,raw,0.85,0.70,236.0,17.18,17.99,0.00,0.00,65.0,,,pork,Pork shoulder roast/picnic
+ground_pork_raw,6119,"Pork, ground, lean, raw","Porc, haché, maigre, cru",g,100,raw,1.00,0.74,221.0,18.80,15.33,0.44,0.00,66.9,,,pork,Lean ground pork
+salmon_atlantic_raw,3182,"Fish, salmon, atlantic, farmed, raw","Poisson, saumon, atlantique, élevage, cru",g,100,raw,1.00,0.80,208.0,20.42,13.42,0.00,0.00,59.0,170,,fish,Atlantic farmed salmon fillet
+salmon_sockeye_raw,3052,"Fish, salmon, sockeye (red), raw","Poisson, saumon, rouge (sockeye), cru",g,100,raw,1.00,0.80,131.0,22.25,4.69,0.00,0.00,78.0,170,,fish,Sockeye wild salmon fillet
+cod_fillet_raw,3194,"Fish, cod (scrod), Atlantic, raw","Poisson, morue de l'Atlantique, crue",g,100,raw,1.00,0.78,82.0,17.81,0.67,0.00,0.00,54.0,170,,fish,Atlantic cod fillet
+tuna_canned_water,3081,"Fish, tuna, light, canned in water, drained, salt added","Poisson, thon, chair pale, conserve, dans l'eau, égoutté, sel ajouté",g,100,canned_drained,1.00,1.00,86.0,19.44,0.96,0.00,0.00,247.0,120,,fish,"Canned light tuna in water, drained"
+sardines_canned,3203,"Fish, sardine, Atlantic, canned in oil, drained solids with bone","Poisson, sardine, Atlantique, conserve, dans l' huile, égoutté avec arêtes",g,100,canned_drained,1.00,1.00,208.0,24.62,11.45,0.00,0.00,307.0,90,,fish,Canned Atlantic sardines drained
+shrimp_raw,3211,"Crustaceans, shrimp, mixed species, raw","Crustacés, crevette, espèces diverses, crues",g,100,raw,0.85,0.75,71.0,13.61,1.01,0.91,0.00,566.0,,,crustaceans;shellfish,Raw shrimp
+eggs_whole_raw,125,"Egg, chicken, whole, fresh or frozen, raw","Oeuf, poule, entier, frais ou congelé, cru",g,100,raw,0.88,0.95,152.0,12.27,10.61,0.79,0.00,121.7,57,,eggs,"Whole shell egg (~57 g as-purchased, 50 g edible)"
+tofu_firm,3404,"Tofu, regular, firm or extra firm (prepared with magnesium chloride and calcium sulphate or calcium chloride)","Tofu, régulier, ferme ou extra ferme (préparé avec chlorure de magnésium et sulfate de calcium ou chlorure de calcium)",g,100,ready_to_cook,1.00,0.90,78.0,9.04,4.17,2.85,0.90,12.0,350,,soy,Firm/extra-firm tofu
+milk_2pct,61,"Milk, fluid, partly skimmed, 2% M.F.","Lait, partiellement écrémé, liquide, 2% M.G.",g,100,liquid,1.00,1.00,47.0,3.31,1.84,4.38,0.00,54.2,,103.0,dairy;milk,Partly skimmed 2% fluid milk
+milk_whole,113,"Milk, fluid, whole, pasteurized, homogenized, 3.25% M.F.","Lait, liquide, entier, homogénéisé, pasteurisé, 3.25% M.G.",g,100,liquid,1.00,1.00,59.0,3.30,3.09,4.46,0.00,39.0,,103.0,dairy;milk,Whole 3.25% homogenized fluid milk
+milk_skim,114,"Milk, fluid, skim, 0.1% M.F.","Lait, liquide, écrémé, 0.1% M.G.",g,100,liquid,1.00,1.00,33.0,3.60,0.06,4.46,0.00,40.0,,103.5,dairy;milk,Skim 0.1% fluid milk
+cream_half_and_half,150,"Cream, cereal (half and half), 10% M.F.","Crème à céréales (moitié-moitié), 10% M.G.",g,100,liquid,1.00,1.00,131.0,3.13,11.50,4.30,0.00,61.0,,101.0,dairy;milk,10% M.F. cereal cream
+greek_yogurt_plain_0pct,6979,"Yogourt (yogurt), Greek style, fat free, 0-0.5% M.F., plain","Yogourt, Grec, sans gras, 0-0,5% M.G., nature",g,100,ready_to_eat,1.00,1.00,58.0,10.53,0.04,3.21,0.00,33.0,,105.0,dairy;milk,Plain fat-free Greek yogurt
+greek_yogurt_plain_2pct,7469,"Yogourt (yogurt), Greek style, 2% M.F., plain","Yogourt, Grec, 2% M.G., nature",g,100,ready_to_eat,1.00,1.00,69.0,9.71,2.00,4.00,0.00,51.0,,105.0,dairy;milk,Plain 2% M.F. Greek yogurt
+yogurt_plain_2pct,6961,"Yogourt (yogurt), 2-3.9% M.F., plain","Yogourt, 2-3,9% M.G., nature",g,100,ready_to_eat,1.00,1.00,50.0,4.60,1.98,3.40,0.00,40.0,,104.0,dairy;milk,Plain 2-3.9% M.F. yogurt
+cheddar_cheese,119,"Cheese, cheddar, mild","Fromage cheddar, doux",g,100,ready_to_eat,1.00,1.00,418.0,23.29,31.76,10.27,0.00,784.0,,,dairy;milk,Mild/medium cheddar cheese block
+mozzarella_cheese,111,"Cheese, mozzarella, partly skimmed (17% M.F.)","Fromage mozzarella, partiellement écrémé (17% M.G.)",g,100,ready_to_eat,1.00,1.00,278.0,28.85,17.27,0.73,0.00,744.0,,,dairy;milk,Part-skim mozzarella cheese
+cottage_cheese_1pct,107,"Cheese, cottage, 1% M.F.","Fromage cottage, 1% M.G.",g,100,ready_to_eat,1.00,1.00,72.0,12.39,1.02,2.72,0.00,406.0,,,dairy;milk,1% M.F. cottage cheese
+cream_cheese,28,"Cheese, cream cheese product, plain","Fromage, produit de fromage à la crème, nature",g,100,ready_to_eat,1.00,1.00,310.0,6.59,28.46,8.30,0.00,422.0,,,dairy;milk,Plain cream cheese
+butter_salted,118,"Butter, regular","Beurre, salé",g,100,ready_to_eat,1.00,1.00,717.0,0.85,81.11,0.06,0.00,643.0,,,dairy;milk,Regular salted butter
+butter_unsalted,92,"Butter, unsalted","Beurre, sans sel",g,100,ready_to_eat,1.00,1.00,717.0,0.85,81.11,0.06,0.00,11.0,,,dairy;milk,Unsalted butter
+white_rice_dry,4471,"Grains, rice, white, long-grain, regular, dry","Grains céréaliers, riz blanc, grain long, ordinaire, sec",g,100,dry,1.00,3.00,365.0,7.13,0.66,79.95,0.97,5.0,,,,Dry long-grain white rice; 100 g dry yields ~300 g cooked
+brown_rice_dry,4496,"Grains, rice, brown, long-grain, dry","Grains céréaliers, riz brun, grain long, sec",g,100,dry,1.00,2.90,367.0,7.54,3.20,76.25,3.62,5.0,,,,Dry long-grain brown rice; 100 g dry yields ~290 g cooked
+pasta_dry,4515,"Pasta (spaghetti, macaroni), enriched, dry","Pâtes (spaghetti, macaroni), enrichi, sec",g,100,dry,1.00,2.25,371.0,13.04,1.51,74.67,3.20,6.0,,,wheat;gluten,Dry enriched wheat pasta; 100 g dry yields ~225 g cooked
+pasta_whole_wheat_dry,4516,"Pasta, (spaghetti, macaroni), whole wheat, dry","Pâtes, (spaghetti, macaroni), blé entier, sec",g,100,dry,1.00,2.25,352.0,13.87,2.93,73.37,7.91,6.0,,,wheat;gluten,Dry whole-wheat pasta; 100 g dry yields ~225 g cooked
+rolled_oats_dry,1413,"Cereal, hot, oats (oatmeal), instant: regular, dry","Céréale, chaude, avoine (gruau), instantanée: nature, sèche",g,100,dry,1.00,2.50,382.0,12.98,6.68,67.53,10.10,650.0,,,oats,Dry oats; 100 g dry yields ~250 g cooked oatmeal
+quinoa_dry,4495,"Grains, quinoa, dry","Grains céréaliers, quinoa, sec",g,100,dry,1.00,3.00,368.0,14.12,6.07,64.16,6.89,5.0,,,,Dry quinoa; 100 g dry yields ~300 g cooked
+whole_wheat_bread,4067,"Bread, whole wheat, commercial","Pain, blé entier, commercial",g,100,ready_to_eat,1.00,1.00,257.0,10.70,3.03,45.64,6.28,593.0,34,,wheat;gluten,Commercial whole wheat bread (~34 g per slice)
+white_bread,4066,"Bread, white, commercial","Pain, blanc, commercial",g,100,ready_to_eat,1.00,1.00,261.0,9.14,2.66,49.21,3.32,513.0,30,,wheat;gluten,Commercial white bread (~30 g per slice)
+tortilla_whole_wheat,7258,"Tortilla, ready-to-bake / fry, whole grain (whole wheat)","Tortilla, prêt-à-cuire /frire, grains entiers (blé entier)",g,100,ready_to_eat,1.00,1.00,310.0,9.64,6.65,50.51,6.98,559.3,45,,wheat;gluten,Whole wheat tortilla (~45 g each)
+bread_flour_white,4445,"Grains, wheat flour, white, bread flour","Grains céréaliers, farine de blé, blanche, farine à pain",g,100,dry,1.00,1.00,362.0,13.87,2.34,69.41,3.01,0.5,,,wheat;gluten,White wheat flour
+lentils_dry,3392,"Lentils, mature seeds, dry","Lentilles, grains mûrs, secs",g,100,dry,1.00,2.50,352.0,24.63,1.06,63.35,10.66,6.0,,,,Dry mature lentils; 100 g dry yields ~250 g cooked
+chickpeas_dry,3389,"Chickpeas (garbanzo beans, bengal gram), mature seeds, dry","Pois chiches (garbanzo), grains mûrs, secs",g,100,dry,1.00,2.40,378.0,20.47,6.04,62.95,10.03,24.0,,,,Dry chickpeas; 100 g dry yields ~240 g cooked
+chickpeas_canned_drained,7060,"Chickpeas (garbanzo beans, bengal gram), canned, drained solids","Pois chiches (garbanzo), conserve, égouttés",g,100,canned_drained,1.00,1.00,139.0,7.05,2.77,22.53,6.40,246.0,,65.0,,Canned chickpeas drained solids (~65g drained per 100ml can volume)
+black_beans_dry,3376,"Beans, black, mature seeds, dry","Haricots, noirs, grains mûrs, secs",g,100,dry,1.00,2.40,341.0,21.60,1.42,62.36,13.79,5.0,,,,Dry black beans; 100 g dry yields ~240 g cooked
+kidney_beans_canned_drained,7081,"Beans, kidney, red, canned, drained solids","Haricots, rouges, conserve, égouttés",g,100,canned_drained,1.00,1.00,124.0,7.98,1.05,21.49,5.50,231.0,,65.0,,Canned red kidney beans drained solids (~65g drained per 100ml can volume)
+peanut_butter,3399,"Peanut butter, smooth type, fat, sugar and salt added","Beurre d'arachides, crémeux, gras, sucre et sel ajoutés",g,100,ready_to_eat,1.00,1.00,598.0,22.21,51.36,22.31,5.60,426.0,,,peanuts,Smooth peanut butter
+almonds_raw,2534,"Nuts, almonds, dried, unblanched, unroasted","Noix, amandes, séchées, non blanchies, non rôties",g,100,raw,1.00,1.00,579.0,21.15,49.93,21.55,12.50,1.0,,,tree_nuts,Dried unroasted almonds
+olive_oil,422,"Vegetable oil, olive","Huile végétale, olive",g,100,liquid,1.00,1.00,885.0,0.00,100.00,0.00,0.00,2.0,,91.5,,Olive oil (density 0.915 g/ml)
+canola_oil,451,"Vegetable oil, canola","Huile végétale, canola (colza)",g,100,liquid,1.00,1.00,885.0,0.00,100.00,0.00,0.00,0.0,,92.0,,Canola oil (density 0.920 g/ml)
+broccoli_raw,2374,"Broccoli, raw","Brocoli, cru",g,100,raw,0.81,0.92,34.0,2.82,0.37,6.64,2.40,33.0,300,,,Raw broccoli (~19% stem trim refuse)
+cauliflower_raw,2385,"Cauliflower, raw","Chou-fleur, cru",g,100,raw,0.61,0.90,25.0,1.92,0.28,4.97,1.75,30.0,575,,,Raw cauliflower (~39% core/leaves refuse)
+cabbage_raw,2361,"Cabbage, raw","Chou, cru",g,100,raw,0.80,0.90,25.0,1.28,0.10,5.80,1.80,18.0,900,,,Raw green cabbage
+apples_raw,1696,"Apple, raw, with skin","Pomme, crue, avec pelure",g,100,raw,0.90,1.00,52.0,0.26,0.17,13.81,1.90,1.0,182,,,Raw apple with skin (~10% core refuse)
+bananas_raw,1704,"Banana, raw","Banane, crue",g,100,raw,0.64,1.00,89.0,1.09,0.33,22.84,1.74,1.0,184,,,Raw banana (~36% peel refuse; 184 g whole -> 118 g edible)
+clementines_raw,5956,"Clementine, raw","Clémentine, crue",g,100,raw,0.74,1.00,47.0,0.85,0.15,12.02,1.70,1.0,100,,,Raw clementine (~26% peel refuse; ~100 g whole)
+oranges_raw,1722,"Orange, all commercial varieties, raw","Orange, toutes variétés commerciales, crue",g,100,raw,0.73,1.00,47.0,0.94,0.12,11.75,1.79,0.0,180,,,Raw orange (~27% peel refuse)
+pears_raw,1731,"Pear, raw, with skin","Poire, crue, avec pelure",g,100,raw,0.90,1.00,57.0,0.36,0.14,15.23,3.00,1.0,178,,,Raw pear with skin
+strawberries_raw,1749,"Strawberry, raw","Fraise, crue",g,100,raw,0.94,1.00,33.0,0.67,0.30,7.68,2.24,1.0,,,,Raw strawberries
+blueberries_raw,1705,"Blueberry, raw","Bleuet, cru",g,100,raw,0.95,1.00,57.0,0.74,0.33,14.49,2.59,1.0,,,,Raw blueberries
+avocado_raw,1511,"Avocado, raw, all commercial varieties","Avocat, cru, toutes variétés commerciales",g,100,raw,0.74,1.00,160.0,2.00,14.66,8.53,6.70,7.0,200,,,Raw avocado (~26% pit & skin)
+carrots_raw,2380,"Carrot, raw","Carotte, crue",g,100,raw,0.89,0.92,41.0,0.93,0.24,9.58,2.44,69.0,70,,,Raw carrots
+yellow_onion_raw,2401,"Onion, raw","Oignon, cru",g,100,raw,0.90,0.85,40.0,1.10,0.10,9.34,1.70,4.0,150,,,Raw yellow/cooking onion
+garlic_raw,2394,"Garlic, raw","Ail, cru",g,100,raw,0.87,0.95,149.0,6.36,0.50,33.06,2.10,17.0,50,,,Raw garlic bulb (~50 g bulb)
+potatoes_raw,2505,"Potato, flesh and skin, raw","Pomme de terre, chair et pelure, crue",g,100,raw,0.88,0.95,77.0,2.05,0.09,17.49,1.61,6.0,200,,,Raw potato with flesh & skin
+sweet_potato_raw,2240,"Sweet potato, raw","Patate douce, crue",g,100,raw,0.82,0.90,86.0,1.57,0.05,20.12,3.00,55.0,220,,,Raw sweet potato
+tomatoes_raw,2460,"Tomato, red, ripe, raw, year round average","Tomate, rouge, mûre, crue, moyenne durant toute l'année",g,100,raw,0.91,0.90,18.0,0.88,0.20,3.89,1.21,5.0,150,,,Raw red tomatoes
+tomato_paste_canned,2258,"Tomato products, canned, paste, unsalted","Produits à base de tomates, pâte, conserve, sans sel ajouté",g,100,canned,1.00,1.00,82.0,4.32,0.47,18.91,4.10,59.0,,105.0,,Canned unsalted tomato paste (~105g per 100ml)
+tomato_sauce_canned,2465,"Tomato products, canned, sauce","Produits à base de tomates, conserve, sauce",g,100,canned,1.00,1.00,24.0,1.20,0.30,5.31,1.43,474.0,,103.0,,Canned tomato sauce
+english_cucumber_raw,2363,"Cucumber, raw","Concombre, cru",g,100,raw,0.95,1.00,16.0,0.65,0.11,3.63,0.73,2.0,350,,,Raw English cucumber (~350 g each)
+romaine_lettuce_raw,2116,"Lettuce, cos or romaine","Laitue, romaine",g,100,raw,0.94,1.00,17.0,1.23,0.30,3.29,2.10,8.0,175,,,Raw romaine heart (~175 g per heart; 3-pack ~525 g)
+iceberg_lettuce_raw,2398,"Lettuce, iceberg","Laitue, iceberg (pommée)",g,100,raw,0.95,1.00,14.0,0.90,0.14,2.97,1.20,10.0,540,,,Raw iceberg lettuce head (~540 g each)
+spinach_raw,2213,"Spinach, raw","Épinard, cru",g,100,raw,0.85,0.75,23.0,2.86,0.39,3.63,2.20,79.0,,,,Raw spinach
+bell_pepper_red_raw,2484,"Pepper, sweet, red, raw","Poivron rouge, cru",g,100,raw,0.82,0.90,26.0,0.99,0.30,6.03,1.41,4.0,160,,,Raw red sweet bell pepper
+zucchini_raw,2225,"Squash, summer, zucchini, raw","Courge d'été, courgette (zucchini), crue",g,100,raw,0.95,0.88,17.0,1.21,0.32,3.11,1.00,8.0,200,,,Raw green zucchini
+celery_raw,2386,"Celery, raw","Céleri, cru",g,100,raw,0.89,0.92,14.0,0.69,0.17,2.97,1.50,80.0,650,,,Raw celery bunch
+mushrooms_raw,2399,"Mushroom, white, raw","Champignon, blanc, cru",g,100,raw,0.97,0.72,22.0,3.09,0.34,3.28,1.00,5.0,,,,Raw white mushrooms
+frozen_peas,2151,"Peas, green, frozen, unprepared","Pois, petits (verts), congelés, non préparés",g,100,frozen_unprepared,1.00,0.95,77.0,5.22,0.40,13.62,4.50,108.0,,,,Frozen green peas
+frozen_corn,2391,"Corn, sweet, yellow, frozen, kernels cut off the cob, unprepared","Maïs sucré, jaune, congelé, en grains, non préparé",g,100,frozen_unprepared,1.00,0.95,88.0,3.02,0.78,20.71,1.90,3.0,,,,Frozen sweet yellow corn kernels
+honey,4294,"Sweets, honey, strained or extracted","Confiseries, miel, filtre ou extrait",g,100,ready_to_eat,1.00,1.00,304.0,0.30,0.00,82.40,0.20,4.0,,142.0,,Strained honey (density ~1.42 g/ml)
+maple_syrup,6175,"sweets, syrup, maple, prepackaged","Confiseries, sirop d'érable, préemballé",g,100,ready_to_eat,1.00,1.00,270.0,0.00,0.14,67.22,0.00,11.4,,133.0,,Pure maple syrup (density ~1.33 g/ml)

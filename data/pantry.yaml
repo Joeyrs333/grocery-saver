@@ -1,0 +1,54 @@
+# Personal pantry inventory (quantities in g, ml, or count).
+# Distinct from fixture files and live observations.
+# Only items with usable: true (and not expired by shopping_date) are subtracted from weekly demand.
+
+items:
+  - ingredient_id: "olive_oil"
+    name: "Huile d'olive extra vierge"
+    quantity: 750
+    unit: "ml"
+    usable: true
+    expires_on: "2027-06-01"
+    notes: "Bouteille entamée"
+
+  - ingredient_id: "white_rice_dry"
+    name: "Riz basmati blanc sec"
+    quantity: 600
+    unit: "g"
+    usable: true
+    expires_on: "2027-09-01"
+
+  - ingredient_id: "rolled_oats_dry"
+    name: "Flocons d'avoine"
+    quantity: 500
+    unit: "g"
+    usable: true
+    expires_on: "2027-04-15"
+
+  - ingredient_id: "yellow_onion_raw"
+    name: "Oignons jaunes"
+    quantity: 2
+    unit: "count"
+    usable: true
+    expires_on: "2026-12-20"
+
+  - ingredient_id: "garlic_raw"
+    name: "Ail"
+    quantity: 100
+    unit: "g"
+    usable: true
+    expires_on: "2026-12-30"
+
+  - ingredient_id: "lentils_dry"
+    name: "Lentilles sèches"
+    quantity: 350
+    unit: "g"
+    usable: true
+    expires_on: "2027-08-01"
+
+  - ingredient_id: "eggs_whole_raw"
+    name: "Œufs gros"
+    quantity: 4
+    unit: "count"
+    usable: true
+    expires_on: "2026-12-18"

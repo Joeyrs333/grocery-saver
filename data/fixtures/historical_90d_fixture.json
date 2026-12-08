@@ -1,0 +1,82 @@
+{
+  "fixture_note": "Prior 90-day snapshot fixtures (strictly before 2026-12-10) for historical low & stock-up detection",
+  "prior_snapshots": [
+    {
+      "shopping_date": "2026-10-15",
+      "observed_at": "2026-10-15T11:00:00+00:00",
+      "query": "history_oct15",
+      "items": [
+        {
+          "id": 810001,
+          "merchant_name": "Super C",
+          "name": "Poitrines de poulet frais désossées et sans peau",
+          "current_price": 4.88,
+          "post_price_text": "/lb",
+          "valid_from": "2026-10-15T04:00:00+00:00",
+          "valid_to": "2026-10-22T03:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/hist_810001.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 810002,
+          "merchant_name": "Super C",
+          "name": "Fromage cheddar Black Diamond 400 g",
+          "current_price": 4.44,
+          "valid_from": "2026-10-15T04:00:00+00:00",
+          "valid_to": "2026-10-22T03:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/hist_810002.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 810003,
+          "merchant_name": "Super C",
+          "name": "Pâtes alimentaires Barilla 900 g",
+          "current_price": 1.49,
+          "valid_from": "2026-10-15T04:00:00+00:00",
+          "valid_to": "2026-10-22T03:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/hist_810003.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    },
+    {
+      "shopping_date": "2026-11-12",
+      "observed_at": "2026-11-12T11:00:00+00:00",
+      "query": "history_nov12",
+      "items": [
+        {
+          "id": 820001,
+          "merchant_name": "Super C",
+          "name": "Poitrines de poulet frais désossées et sans peau",
+          "current_price": 5.99,
+          "post_price_text": "/lb",
+          "valid_from": "2026-11-12T05:00:00+00:00",
+          "valid_to": "2026-11-19T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/hist_820001.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 820002,
+          "merchant_name": "Super C",
+          "name": "Œufs gros Fermes Burnbrae 12 un",
+          "current_price": 2.99,
+          "valid_from": "2026-11-12T05:00:00+00:00",
+          "valid_to": "2026-11-19T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/hist_820002.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        },
+        {
+          "id": 820003,
+          "merchant_name": "Super C",
+          "name": "Bœuf haché maigre frais",
+          "current_price": 4.99,
+          "post_price_text": "/lb",
+          "valid_from": "2026-11-12T05:00:00+00:00",
+          "valid_to": "2026-11-19T04:59:59+00:00",
+          "clean_image_url": "https://f.wishabi.net/demo/hist_820003.jpg",
+          "_L1": "Food, Beverages & Tobacco"
+        }
+      ]
+    }
+  ]
+}

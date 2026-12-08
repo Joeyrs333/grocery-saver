@@ -1,0 +1,38 @@
+# Fixed weekly basket for LLM-free checkout comparison (`grocery-saver price-basket`)
+items:
+  - ingredient_id: "chicken_breast_boneless_skinless_raw"
+    quantity: 1400
+    unit: "g"
+  - ingredient_id: "ground_beef_lean_raw"
+    quantity: 900
+    unit: "g"
+  - ingredient_id: "eggs_whole_raw"
+    quantity: 12
+    unit: "count"
+  - ingredient_id: "milk_2pct"
+    quantity: 2000
+    unit: "ml"
+  - ingredient_id: "cheddar_cheese"
+    quantity: 400
+    unit: "g"
+  - ingredient_id: "pasta_dry"
+    quantity: 900
+    unit: "g"
+  - ingredient_id: "white_rice_dry"
+    quantity: 1000
+    unit: "g"
+  - ingredient_id: "broccoli_raw"
+    quantity: 2
+    unit: "count"
+  - ingredient_id: "apples_raw"
+    quantity: 900
+    unit: "g"
+  - ingredient_id: "bananas_raw"
+    quantity: 900
+    unit: "g"
+  - ingredient_id: "carrots_raw"
+    quantity: 900
+    unit: "g"
+  - ingredient_id: "tomato_sauce_canned"
+    quantity: 680
+    unit: "ml"

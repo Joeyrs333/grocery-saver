@@ -1,0 +1,23 @@
+# Python / virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & personal local overrides (keep secrets outside version control)
+.env
+.env.*
+!.env.example
+config.local.yaml
+data/pantry.local.yaml
+*.secret.yaml
+
+# Live runtime state, DuckDB databases & generated reports
+state/
+output/
+*.duckdb
+*.duckdb.wal
+*.lock

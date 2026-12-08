@@ -1,0 +1,249 @@
+{
+  "plan_title": "Menu Laval H7X — Batch Prep Économique (2 Sessions)",
+  "sessions": [
+    {
+      "session_id": "S1",
+      "day": "Sun",
+      "label": "Cuisson batch dimanche : Poulet-riz-brocoli & Chili bœuf-lentilles"
+    },
+    {
+      "session_id": "S2",
+      "day": "Wed",
+      "label": "Cuisson batch mercredi : Filet de porc aux pâtes & Bol tofu-patates"
+    }
+  ],
+  "recipes": [
+    {
+      "recipe_id": "rec_poulet_riz_brocoli",
+      "name": "Poulet grillé, riz basmati et brocoli-carottes",
+      "session_id": "S1",
+      "servings_produced": 8,
+      "packable_for_lunch": true,
+      "ingredients": [
+        {"ingredient_id": "chicken_breast_boneless_skinless_raw", "quantity": 1400, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "white_rice_dry", "quantity": 650, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "broccoli_raw", "quantity": 600, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "carrots_raw", "quantity": 450, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "olive_oil", "quantity": 80, "unit": "ml", "weight_basis": "as_purchased"},
+        {"ingredient_id": "garlic_raw", "quantity": 30, "unit": "g", "weight_basis": "as_purchased"}
+      ]
+    },
+    {
+      "recipe_id": "rec_chili_boeuf_lentilles",
+      "name": "Chili réconfortant au bœuf maigre, lentilles et patates",
+      "session_id": "S1",
+      "servings_produced": 8,
+      "packable_for_lunch": true,
+      "ingredients": [
+        {"ingredient_id": "ground_beef_lean_raw", "quantity": 1000, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "lentils_dry", "quantity": 350, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "chickpeas_canned_drained", "quantity": 540, "unit": "ml", "weight_basis": "as_purchased"},
+        {"ingredient_id": "tomato_sauce_canned", "quantity": 680, "unit": "ml", "weight_basis": "as_purchased"},
+        {"ingredient_id": "potatoes_raw", "quantity": 1200, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "yellow_onion_raw", "quantity": 2, "unit": "count", "weight_basis": "as_purchased"},
+        {"ingredient_id": "bell_pepper_red_raw", "quantity": 450, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "cheddar_cheese", "quantity": 280, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "olive_oil", "quantity": 45, "unit": "ml", "weight_basis": "as_purchased"}
+      ]
+    },
+    {
+      "recipe_id": "rec_porc_pates_tomate",
+      "name": "Filet de porc, pâtes sauce tomate, poivrons et cheddar",
+      "session_id": "S2",
+      "servings_produced": 8,
+      "packable_for_lunch": true,
+      "ingredients": [
+        {"ingredient_id": "pork_tenderloin_raw", "quantity": 1100, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "pasta_dry", "quantity": 750, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "tomato_sauce_canned", "quantity": 680, "unit": "ml", "weight_basis": "as_purchased"},
+        {"ingredient_id": "bell_pepper_red_raw", "quantity": 350, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "cheddar_cheese", "quantity": 280, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "olive_oil", "quantity": 60, "unit": "ml", "weight_basis": "as_purchased"},
+        {"ingredient_id": "garlic_raw", "quantity": 20, "unit": "g", "weight_basis": "as_purchased"}
+      ]
+    },
+    {
+      "recipe_id": "rec_tofu_riz_legumes",
+      "name": "Tofu croustillant, riz basmati, pommes de terre et carottes",
+      "session_id": "S2",
+      "servings_produced": 6,
+      "packable_for_lunch": true,
+      "ingredients": [
+        {"ingredient_id": "tofu_firm", "quantity": 700, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "white_rice_dry", "quantity": 450, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "potatoes_raw", "quantity": 900, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "carrots_raw", "quantity": 450, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "broccoli_raw", "quantity": 300, "unit": "g", "weight_basis": "as_purchased"},
+        {"ingredient_id": "olive_oil", "quantity": 70, "unit": "ml", "weight_basis": "as_purchased"}
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "day": "Mon",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 70, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_poulet_riz_brocoli", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_chili_boeuf_lentilles", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0%, cheddar et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 200, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "cheddar_cheese", "quantity": 40, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    },
+    {
+      "day": "Tue",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 70, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_poulet_riz_brocoli", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_chili_boeuf_lentilles", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0% et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 200, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    },
+    {
+      "day": "Wed",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 70, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_poulet_riz_brocoli", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_tofu_riz_legumes", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0%, cheddar et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 200, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "cheddar_cheese", "quantity": 40, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    },
+    {
+      "day": "Thu",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 70, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_porc_pates_tomate", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_tofu_riz_legumes", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0% et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 200, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    },
+    {
+      "day": "Fri",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 70, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_porc_pates_tomate", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_tofu_riz_legumes", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0%, cheddar et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 200, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "cheddar_cheese", "quantity": 40, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    },
+    {
+      "day": "Sat",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 70, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_chili_boeuf_lentilles", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_porc_pates_tomate", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0% et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 200, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    },
+    {
+      "day": "Sun",
+      "breakfast": {
+        "label": "Gruau, lait 2%, œufs et rôties à l'huile d'olive",
+        "direct_items": [
+          {"ingredient_id": "rolled_oats_dry", "quantity": 80, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "milk_2pct", "quantity": 350, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "eggs_whole_raw", "quantity": 4, "unit": "count", "weight_basis": "as_purchased"},
+          {"ingredient_id": "whole_wheat_bread", "quantity": 90, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "olive_oil", "quantity": 12, "unit": "ml", "weight_basis": "as_purchased"},
+          {"ingredient_id": "bananas_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      },
+      "lunch": {"recipe_id": "rec_poulet_riz_brocoli", "portions_consumed": 2.0},
+      "dinner": {"recipe_id": "rec_porc_pates_tomate", "portions_consumed": 2.0},
+      "snack": {
+        "label": "Yogourt grec 0%, cheddar et pommes Cortland",
+        "direct_items": [
+          {"ingredient_id": "greek_yogurt_plain_0pct", "quantity": 300, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "apples_raw", "quantity": 220, "unit": "g", "weight_basis": "as_purchased"},
+          {"ingredient_id": "cheddar_cheese", "quantity": 40, "unit": "g", "weight_basis": "as_purchased"}
+        ]
+      }
+    }
+  ],
+  "notes": "Demo offline model response respecting <=2 cooking sessions, school-day packable lunches, and zero peanuts/tree nuts/sardines."
+}

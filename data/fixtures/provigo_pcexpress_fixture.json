@@ -1,0 +1,35 @@
+{
+  "storeId": "prv-laval-1600",
+  "storeName": "Provigo Laval Le Corbusier",
+  "results": [
+    {
+      "code": "PRV3001",
+      "name": "Filet de saumon atlantique frais",
+      "brand": null,
+      "packageSize": "",
+      "priceUnit": "/lb",
+      "prices": {
+        "regular": 12.99,
+        "promo": 9.49,
+        "pcOptimum": null
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.provigo.ca/fr/p/PRV3001"
+    },
+    {
+      "code": "PRV3002",
+      "name": "Fromage mozzarella PC",
+      "brand": "PC",
+      "packageSize": "400 g",
+      "prices": {
+        "regular": 6.49,
+        "promo": null,
+        "pcOptimum": 4.49
+      },
+      "validFrom": "2026-12-10T05:00:00+00:00",
+      "validTo": "2026-12-17T04:59:59+00:00",
+      "url": "https://www.provigo.ca/fr/p/PRV3002"
+    }
+  ]
+}
