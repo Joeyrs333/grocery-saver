@@ -142,3 +142,32 @@ def test_on_demand_flipp_fetches_and_caches_unmatched_freeform_item(
     assert len(summary.item_comparisons) == 1
     assert summary.item_comparisons[0].lowest_checkout_banner == "Maxi"
     assert summary.item_comparisons[0].lowest_checkout_cents == 599
+
+
+def test_large_quantity_poulet_50kg_completes_fast() -> None:
+    import time
+
+    cfg = load_config()
+    nutrients = load_nutrients(cfg.path_for("nutrients_file"))
+    s_date = date(2026, 12, 11)
+    week = thursday_snapshot_week(s_date)
+
+    d = parse_freeform_item_spec("poulet 50kg", nutrients)
+    assert d.match_mode == "family"
+    assert d.quantity == pytest.approx(50000.0)
+
+    offers = [
+        normalize_offer(_raw("p0", "Adonis", "Bouillon poulet", 125), week),  # no weight -> must NOT satisfy 50kg!
+        normalize_offer(_raw("p1", "Maxi", "Poulet entier frais", 199, post_price_text="/lb"), week),
+        normalize_offer(_raw("p2", "Maxi", "Pilons de poulet 1 kg", 599), week),
+        normalize_offer(_raw("p3", "Super C", "Poitrines de poulet desossee", 486, post_price_text="/lb"), week),
+        normalize_offer(_raw("p4", "Adonis", "Hauts de cuisse de poulet 2 kg", 999), week),
+    ]
+    t0 = time.perf_counter()
+    summary = optimize_checkout([d], [], offers, nutrients, cfg, s_date)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.5
+    assert summary.best_single_store is not None
+    assert summary.best_single_store.banner == "Maxi"
+    assert summary.best_single_store.total_cents > 20000  # ~50kg @ $1.99/lb ~= $220, never $1.25!
+

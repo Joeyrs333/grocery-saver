@@ -552,20 +552,19 @@ def _offer_to_lots(
             )
         return lots
 
-    # Fixed package offer (or unquantified freeform product priced per item/pack)
+    # Fixed package offer (or unquantified freeform product priced per item/pack ONLY when demand is count-based)
     if off.package_qty is None or off.package_unit is None or off.package_price_cents is None:
-        if demand.match_mode in ("family", "freeform") and off.effective_price_cents is not None:
+        if demand.match_mode in ("family", "freeform") and demand.unit == "count" and off.effective_price_cents is not None:
             unit_disp = (
                 f"${off.normalized_cents_per_basis / 100:.2f}/{off.unit_basis}"
                 if off.normalized_cents_per_basis is not None and off.unit_basis != "unknown"
                 else f"${off.effective_price_cents / 100:.2f}/item"
             )
-            lot_qty = demand.quantity if demand.unit != "count" else 1.0
             lots.append(
                 _SelectableLot(
                     off,
                     branch=branch,
-                    lot_qty_in_demand_unit=lot_qty,
+                    lot_qty_in_demand_unit=1.0,
                     lot_cost_cents=off.effective_price_cents,
                     pack_count_per_lot=1.0,
                     lot_desc="1 pack/item (size not listed in ad)",
@@ -688,38 +687,84 @@ def _solve_ingredient_lots(
     best_score: tuple[int, int, float, int] | None = None
     best_counts: list[int] | None = None
 
-    # Compute an initial greedy feasible upper bound
-    rem = target_qty
-    greedy_cost = 0
-    for lot in sorted_lots:
+    # Pre-commit bulk prefix for very large quantities (e.g. "poulet 50kg") using the strictly
+    # cheapest unlimited per-unit lot, then solve the remaining window with branch-and-bound.
+    prefix_counts = [0] * len(sorted_lots)
+    effective_target = target_qty
+    max_lot_qty = max(l.lot_qty for l in sorted_lots)
+    if sorted_lots[0].max_lots is None and target_qty > max(4.0 * max_lot_qty, 8.0 * sorted_lots[0].lot_qty):
+        rem_window = max(2.0 * max_lot_qty, 4.0 * sorted_lots[0].lot_qty)
+        bulk_n = int((target_qty - rem_window) // sorted_lots[0].lot_qty)
+        if bulk_n > 0:
+            prefix_counts[0] = bulk_n
+            effective_target = target_qty - bulk_n * sorted_lots[0].lot_qty
+
+    # Seed best_score / best_counts with a fast greedy feasible upper bound
+    rem = effective_target
+    g_counts = [0] * len(sorted_lots)
+    g_cost = 0
+    g_est = 0
+    g_stops: set[str] = set()
+    g_qty = 0.0
+    for i, lot in enumerate(sorted_lots):
         if rem <= 1e-6:
             break
         need = math.ceil((rem - 1e-6) / lot.lot_qty)
         take = min(need, lot.max_lots) if lot.max_lots is not None else need
-        greedy_cost += take * lot.lot_cost_cents
-        rem -= take * lot.lot_qty
+        if take > 0:
+            g_counts[i] = take
+            g_cost += take * lot.lot_cost_cents
+            g_qty += take * lot.lot_qty
+            rem -= take * lot.lot_qty
+            g_stops.add(lot.branch.branch_id)
+            if lot.is_estimated:
+                g_est += 1
+    if g_qty >= effective_target - 1e-6:
+        best_score = (g_cost, g_est, g_qty - effective_target, len(g_stops))
+        best_counts = list(g_counts)
+
+    # Suffix minimum cost-per-unit for tight admissible lower-bound pruning
+    n_lots = len(sorted_lots)
+    min_rate_suffix = [0.0] * (n_lots + 1)
+    min_rate_suffix[n_lots] = float("inf")
+    for i in range(n_lots - 1, -1, -1):
+        rate = sorted_lots[i].lot_cost_cents / max(sorted_lots[i].lot_qty, 1e-6)
+        min_rate_suffix[i] = min(rate, min_rate_suffix[i + 1])
+
+    nodes_visited = 0
+    max_nodes = 2500
 
     def dfs(idx: int, cur_qty: float, cur_cost: int, cur_est: int, cur_stops: set[str], counts: list[int]) -> None:
-        nonlocal best_score, best_counts
+        nonlocal best_score, best_counts, nodes_visited
+        nodes_visited += 1
+        if nodes_visited > max_nodes:
+            return
         if best_score is not None and cur_cost > best_score[0]:
             return
-        if cur_qty >= target_qty - 1e-6:
-            score = (cur_cost, cur_est, cur_qty - target_qty, len(cur_stops))
+        if cur_qty >= effective_target - 1e-6:
+            score = (cur_cost, cur_est, cur_qty - effective_target, len(cur_stops))
             if best_score is None or score < best_score:
                 best_score = score
-                best_counts = list(counts)
+                best_counts = list(counts) + [0] * (n_lots - len(counts))
             return
-        if idx >= len(sorted_lots):
+        if idx >= n_lots:
             return
 
+        rem_need = max(0.0, effective_target - cur_qty)
+        if best_score is not None:
+            lb = cur_cost + int(math.floor(rem_need * min_rate_suffix[idx] - 1e-6))
+            if lb > best_score[0]:
+                return
+
         lot = sorted_lots[idx]
-        rem_need = max(0.0, target_qty - cur_qty)
         max_useful = math.ceil((rem_need - 1e-6) / lot.lot_qty)
         if lot.max_lots is not None:
             max_useful = min(max_useful, lot.max_lots)
 
         # Try largest useful count down to 0 so tight bounds trigger early
         for cnt in range(max_useful, -1, -1):
+            if nodes_visited > max_nodes:
+                break
             new_cost = cur_cost + cnt * lot.lot_cost_cents
             if best_score is not None and new_cost > best_score[0]:
                 continue
@@ -732,7 +777,8 @@ def _solve_ingredient_lots(
     dfs(0, 0.0, 0, 0, set(), [])
     if best_counts is None:
         return None
-    return [(sorted_lots[i], c) for i, c in enumerate(best_counts) if c > 0]
+    final_counts = [best_counts[i] + prefix_counts[i] for i in range(n_lots)]
+    return [(sorted_lots[i], c) for i, c in enumerate(final_counts) if c > 0]
 
 
 def _build_checkout_lines(
@@ -1284,7 +1330,8 @@ def optimize_checkout(
     pair_results: list[PairBasketResult] = []
     min_savings = cfg.optimizer.two_store_split_min_savings_cents
 
-    for br_a, br_b in itertools.combinations(branches, 2):
+    active_pair_branches = [b for b in branches if any(best_branch_lots[b.branch_id][1].values())]
+    for br_a, br_b in itertools.combinations(active_pair_branches, 2):
         res_a, lots_a = best_branch_lots[br_a.branch_id]
         res_b, lots_b = best_branch_lots[br_b.branch_id]
         combined_lots: dict[str, list[_SelectableLot]] = {}
