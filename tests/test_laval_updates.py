@@ -72,8 +72,23 @@ def test_laval_branches_configured_and_bonanza_tnt_flagged_outside_laval() -> No
         "tigre_geant_laval_207",
         "metro_laval_ouest_123",
         "superc_dagenais_554",
+        "inter_marche_laval",
+        "aures_laval",
+        "atlantis_laval",
+        "avril_laval",
+        "mm_food_market_laval",
+        "marches_tau_laval",
+        "premiere_moisson_laval",
+        "rachelle_bery_laval",
+        "vie_en_vert_laval",
     ):
         assert expected in branch_ids
+
+    # Outside-Laval entries are tracked explicitly with local_laval=False so they stay flagged
+    for outside_id in ("bonanza_outside", "tnt_outside", "kim_phat_outside", "la_moisson_outside"):
+        b = next(x for x in cfg.branches if x.branch_id == outside_id)
+        assert b.local_laval is False
+        assert b.verified_laval is False
 
     walmart = next(b for b in cfg.branches if b.branch_id == "walmart_laval")
     assert walmart.store_id == "3189"

@@ -364,3 +364,291 @@ branches:
     enabled: true
     local_laval: true
     verified_laval: true
+
+  # --- Additional Verified Laval Independent & Specialty Branches ---
+  - branch_id: "inter_marche_laval"
+    banner: "L'Inter-Marché"
+    name: "L'Inter-Marché Palumbo Laval"
+    address: "3595, boul. de la Concorde Est, Laval, QC"
+    postal_code: "H7E 2E1"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "aures_laval"
+    banner: "Supermarché Aurès"
+    name: "Supermarché Aurès Laval"
+    address: "4925, boul. des Laurentides, Laval, QC"
+    postal_code: "H7K 2J6"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "atlantis_laval"
+    banner: "Supermarché Atlantis"
+    name: "Supermarché Atlantis Laval"
+    address: "4305, boul. Samson, Laval, QC"
+    postal_code: "H7W 2G8"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "avril_laval"
+    banner: "Avril Supermarché Santé"
+    name: "Avril Supermarché Santé Laval"
+    address: "1660, boul. Le Corbusier, Laval, QC"
+    postal_code: "H7S 1Z2"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "mm_food_market_laval"
+    banner: "Les aliments M&M"
+    name: "Les aliments M&M (M&M Food Market) Laval"
+    address: "3266, boul. Saint-Martin Ouest, Laval, QC"
+    postal_code: "H7T 1A1"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "marches_tau_laval"
+    banner: "Marchés TAU"
+    name: "Marchés TAU Laval"
+    address: "3216, boul. Saint-Martin Ouest, Laval, QC"
+    postal_code: "H7T 1A1"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "premiere_moisson_laval"
+    banner: "Première Moisson"
+    name: "Première Moisson Laval"
+    address: "1775, avenue Pierre-Péladeau, Laval, QC"
+    postal_code: "H7T 2Y5"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "rachelle_bery_laval"
+    banner: "Rachelle Béry"
+    name: "Rachelle Béry Sainte-Dorothée (Laval)"
+    address: "550, autoroute Chomedey, Laval, QC"
+    postal_code: "H7X 3S9"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "vie_en_vert_laval"
+    banner: "Vie en Vert"
+    name: "Vie en Vert Laval"
+    address: "4919, boul. Notre-Dame, Laval, QC"
+    postal_code: "H7W 1V3"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  # --- Outside-Laval H7X Regional Banners (Tracked & Flagged Outside Laval — Excluded from Laval Rankings) ---
+  - branch_id: "marches_tradition_outside"
+    banner: "Les Marchés Tradition"
+    name: "Les Marchés Tradition (Montréal-Nord — hors Laval)"
+    address: "Montréal-Nord, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "btrust_outside"
+    banner: "Btrust Supermarket"
+    name: "Btrust Supermarket (LaSalle / Montréal — hors Laval)"
+    address: "LaSalle, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "fruiterie_potager_outside"
+    banner: "Fruiterie Potager"
+    name: "Fruiterie Potager (Saint-Eustache / Blainville — hors Laval)"
+    address: "Saint-Eustache / Blainville, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "kim_phat_outside"
+    banner: "Kim Phat"
+    name: "Kim Phat (Montréal / Brossard — hors Laval)"
+    address: "Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "bonanza_outside"
+    banner: "Bonanza"
+    name: "Marché Lalumière Bonanza (Saint-Léonard / Montréal — hors Laval)"
+    address: "Saint-Léonard, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "marche_ct_outside"
+    banner: "Marché C & T"
+    name: "Marché C & T (Saint-Laurent — hors Laval)"
+    address: "12200, boul. Laurentien, Montréal, QC"
+    postal_code: "H4K 1M9"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "marche_fu_tai_outside"
+    banner: "Marché Fu Tai"
+    name: "Marché Fu Tai (Côte-des-Neiges — hors Laval)"
+    address: "6700, ch. de la Côte-des-Neiges, Montréal, QC"
+    postal_code: "H3S 2B2"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "marche_nuvo_outside"
+    banner: "Marché Nuvo"
+    name: "Marché Nuvo (Montréal — hors Laval)"
+    address: "Rue Jean-Talon, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "marche_salaberry_outside"
+    banner: "Marché Salaberry"
+    name: "Marché Salaberry (Montréal — hors Laval)"
+    address: "11847, boul. Laurentien, Montréal, QC"
+    postal_code: "H4J 2M1"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "marche_sheng_tai_outside"
+    banner: "Marché Sheng Tai"
+    name: "Marché Sheng Tai (Dollard-des-Ormeaux — hors Laval)"
+    address: "4850, boul. des Sources, Dollard-des-Ormeaux, QC"
+    postal_code: "H8Y 3C7"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "tnt_outside"
+    banner: "T&T Supermarket"
+    name: "T&T Supermarket (Saint-Laurent — hors Laval)"
+    address: "Montréal / Saint-Laurent, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "val_mont_outside"
+    banner: "Val-Mont"
+    name: "Épicerie Val-Mont (Montréal — hors Laval)"
+    address: "2018, av. Mont-Royal Est, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "bio_terre_outside"
+    banner: "Bio Terre"
+    name: "Bio Terre (Montréal — hors Laval)"
+    address: "Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "biotope_outside"
+    banner: "Biotope Aliments Santé"
+    name: "Biotope Aliments Santé (Vaudreuil-Dorion — hors Laval)"
+    address: "Vaudreuil-Dorion, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "ki_nature_outside"
+    banner: "Ki Nature & Santé"
+    name: "Ki Nature & Santé (hors Laval)"
+    address: "Hors Laval, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "la_moisson_outside"
+    banner: "La Moisson"
+    name: "La Moisson (Sainte-Thérèse — hors Laval)"
+    address: "Sainte-Thérèse, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false
+
+  - branch_id: "le_panier_vert_outside"
+    banner: "Le Panier Vert"
+    name: "Le Panier Vert (Châteauguay — hors Laval)"
+    address: "157, boul. Saint-Jean-Baptiste, Châteauguay, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: false

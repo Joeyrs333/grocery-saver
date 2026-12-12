@@ -246,6 +246,28 @@ def _canonical_banner(name: str) -> str:
         return "colfax"
     if "tigregeant" in na or "gianttiger" in na:
         return "tigregeant"
+    if "inter-marche" in na or "intermarche" in na:
+        return "intermarche"
+    if "aures" in na:
+        return "aures"
+    if "atlantis" in na:
+        return "atlantis"
+    if "avril" in na:
+        return "avril"
+    if "alimentsm&m" in na or "m&mfood" in na or na == "m&m":
+        return "mmfoodmarket"
+    if "marchestau" in na or "marchetau" in na:
+        return "marchestau"
+    if "premieremoisson" in na:
+        return "premieremoisson"
+    if "rachellebery" in na:
+        return "rachellebery"
+    if "vieenvert" in na:
+        return "vieenvert"
+    if "marchenuvo" in na:
+        return "marchenuvo"
+    if "marchec&t" in na or "marchect" in na:
+        return "marchect"
     if "bonanza" in na:
         return "bonanza"
     if na in ("t&t", "t&tsupermarket", "tandt", "ttsupermarket", "tnt"):
