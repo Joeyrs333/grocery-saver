@@ -28,6 +28,7 @@ from core.optimizer import optimize_checkout
 from core.pipeline import (
     _load_or_pull_offers,
     build_macro_driven_basket,
+    fetch_on_demand_flipp_for_demands,
     parse_freeform_item_spec,
 )
 from core.storage import GroceryStorage
@@ -143,9 +144,10 @@ def _best_available_deals(
     cfg: AppConfig,
     shopping_date: date,
 ) -> list[dict[str, Any]]:
-    """Find best active verified-Laval deal per demanded ingredient (honouring branch verification & costco_member)."""
-    from core.optimizer import _canonical_banner, filter_eligible_offers_for_branch
+    """Find best active verified-area deal per demanded item (supporting canonical, broad family, and freeform items)."""
+    from core.optimizer import _canonical_banner, filter_eligible_offers_for_branch, offer_matches_demand
 
+    has_flexible = any(getattr(d, "match_mode", "canonical") != "canonical" for d in demands)
     verified_branches = [
         b
         for b in cfg.enabled_branches()
@@ -155,21 +157,40 @@ def _best_available_deals(
     seen_obs: set[str] = set()
     active: list[Any] = []
     for br in verified_branches:
-        for o in filter_eligible_offers_for_branch(offers, br, cfg, shopping_date):
-            if o.canonical_ingredient_id and o.observation_key not in seen_obs:
+        for o in filter_eligible_offers_for_branch(offers, br, cfg, shopping_date, allow_freeform=has_flexible):
+            if o.observation_key not in seen_obs:
                 seen_obs.add(o.observation_key)
                 active.append(o)
 
     out: list[dict[str, Any]] = []
     for d in demands:
-        matches = [o for o in active if o.canonical_ingredient_id == d.ingredient_id and not o.is_stale_baseline]
+        mode = getattr(d, "match_mode", "canonical")
+        matches = [
+            o
+            for o in active
+            if offer_matches_demand(o, d)
+            and not o.is_stale_baseline
+            and (mode != "canonical" or (not o.review_required and o.normalized_cents_per_basis is not None))
+        ]
         if not matches:
-            matches = [o for o in active if o.canonical_ingredient_id == d.ingredient_id]
-        matches.sort(key=lambda o: o.normalized_cents_per_basis or 10**9)
+            matches = [
+                o
+                for o in active
+                if offer_matches_demand(o, d)
+                and (mode != "canonical" or (not o.review_required and o.normalized_cents_per_basis is not None))
+            ]
+        matches.sort(
+            key=lambda o: (
+                o.normalized_cents_per_basis if o.normalized_cents_per_basis is not None else (o.effective_price_cents or 10**9),
+                o.effective_price_cents or 10**9,
+            )
+        )
         if matches:
             top = matches[0]
             out.append({
                 "ingredient_id": d.ingredient_id,
+                "display_label": getattr(d, "display_label", "") or d.ingredient_id,
+                "match_mode": mode,
                 "banner": top.banner,
                 "raw_name": top.raw_name,
                 "effective_price_cents": top.effective_price_cents,
@@ -179,7 +200,18 @@ def _best_available_deals(
                 "valid_to": top.valid_to.date().isoformat() if top.valid_to else "baseline",
             })
         else:
-            out.append({"ingredient_id": d.ingredient_id, "banner": None, "raw_name": "No verified Laval flyer offer for this date", "effective_price_cents": None, "normalized_cents_per_basis": None, "unit_basis": "", "is_estimate": False, "valid_to": ""})
+            out.append({
+                "ingredient_id": d.ingredient_id,
+                "display_label": getattr(d, "display_label", "") or d.ingredient_id,
+                "match_mode": mode,
+                "banner": None,
+                "raw_name": "No active flyer offer for this date",
+                "effective_price_cents": None,
+                "normalized_cents_per_basis": None,
+                "unit_basis": "",
+                "is_estimate": False,
+                "valid_to": "",
+            })
     return out
 
 
@@ -216,17 +248,21 @@ def dispatch_post(raw_path: str, body: dict[str, Any], cfg: AppConfig) -> tuple[
         if not raw_items:
             return int(HTTPStatus.BAD_REQUEST), {"error": "Provide at least one grocery item."}
         demands = [parse_freeform_item_spec(str(x), nutrients) for x in raw_items]
+        live_fetched_terms: list[str] = []
         with GroceryStorage(db_path) as st:
             offers, runs = _load_or_pull_offers(cfg, st, s_date, use_fixture=use_fixture, skip_pull=not pull_first)
+            if not use_fixture:
+                offers, live_fetched_terms = fetch_on_demand_flipp_for_demands(cfg, st, demands, offers, s_date)
         summary = optimize_checkout(demands, pantry.items, offers, nutrients, cfg, s_date)
         best_deals = _best_available_deals(demands, offers, cfg, s_date)
         active_count = sum(1 for b in best_deals if b["banner"] is not None)
         notice = ""
         if not use_fixture and active_count == 0 and offers:
-            notice = f"0 live offers are valid on {s_date.isoformat()} (current flyers in DB may be from an earlier week — click 'Pull Live Laval Now' or switch Shopping Date to today)."
+            notice = f"0 live offers are valid on {s_date.isoformat()} (current flyers in DB may be from an earlier week — click 'Sync Live' or check your Shopping Date)."
         return int(HTTPStatus.OK), {
             "mode": "fixture" if use_fixture else "live",
             "notice": notice,
+            "live_fetched_terms": live_fetched_terms,
             "demands": [d.model_dump(mode="json") for d in demands],
             "best_available_by_item": best_deals,
             "source_runs": [r.model_dump(mode="json") for r in runs],

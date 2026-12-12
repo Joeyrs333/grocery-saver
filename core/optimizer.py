@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import math
+import re
 from datetime import date
 from decimal import Decimal
 from typing import Literal
@@ -26,6 +27,10 @@ class IngredientDemand(BaseModel):
     ingredient_id: str
     quantity: float = Field(gt=0.0)
     unit: Literal["g", "ml", "count"]
+    display_label: str = ""
+    match_mode: Literal["canonical", "family", "freeform"] = "canonical"
+    family_ids: list[str] = Field(default_factory=list)
+    search_tokens: list[str] = Field(default_factory=list)
 
 
 class PantryUsageLine(BaseModel):
@@ -176,9 +181,11 @@ def aggregate_and_subtract_pantry(
 ) -> tuple[list[IngredientDemand], list[PantryUsageLine]]:
     """Aggregate weekly ingredient demands and subtract usable pantry stock once."""
     gross_by_ing: dict[str, tuple[float, Literal["g", "ml", "count"]]] = {}
+    meta_by_ing: dict[str, IngredientDemand] = {}
     for d in demands:
         if d.ingredient_id not in gross_by_ing:
             gross_by_ing[d.ingredient_id] = (d.quantity, d.unit)
+            meta_by_ing[d.ingredient_id] = d
         else:
             cur_q, cur_u = gross_by_ing[d.ingredient_id]
             if d.unit == cur_u:
@@ -223,7 +230,18 @@ def aggregate_and_subtract_pantry(
             )
         )
         if net_q > 1e-6:
-            net_demands.append(IngredientDemand(ingredient_id=ing_id, quantity=net_q, unit=unit))
+            src_meta = meta_by_ing[ing_id]
+            net_demands.append(
+                IngredientDemand(
+                    ingredient_id=ing_id,
+                    quantity=net_q,
+                    unit=unit,
+                    display_label=src_meta.display_label,
+                    match_mode=src_meta.match_mode,
+                    family_ids=list(src_meta.family_ids),
+                    search_tokens=list(src_meta.search_tokens),
+                )
+            )
 
     return net_demands, usage_lines
 
@@ -281,11 +299,49 @@ def _has_membership(cfg: AppConfig, req: str) -> bool:
     return bool(cfg.household.memberships.get(req, False))
 
 
+_STOP_TOKENS = {"de", "du", "des", "la", "le", "les", "au", "aux", "et", "en", "a", "d", "l", "of", "the", "and", "with"}
+
+
+def _phrase_matches_text(phrase: str, hay: str) -> bool:
+    """Return True if all significant words in *phrase* appear as whole words (allowing simple plurals) in *hay*."""
+    words = [w for w in re.findall(r"[a-z0-9]+", strip_accents(phrase)) if len(w) >= 2 and w not in _STOP_TOKENS]
+    if not words:
+        return False
+    for w in words:
+        stem = w[:-1] if len(w) >= 4 and w.endswith("s") else w
+        if not re.search(rf"(?<![a-z0-9]){re.escape(stem)}(?:s|es|x)?(?![a-z0-9])", hay):
+            return False
+    return True
+
+
+def offer_matches_demand(off: NormalizedOffer, d: IngredientDemand) -> bool:
+    """Match an offer against a canonical, broad-family, or freeform user demand."""
+    if off.excluded_non_food or off.promo_ambiguous or off.checkout_price_unknown:
+        return False
+
+    if d.match_mode == "canonical":
+        return off.canonical_ingredient_id == d.ingredient_id
+
+    hay = strip_accents(f"{off.raw_name} {off.brand or ''}")
+    if d.match_mode == "family":
+        if off.canonical_ingredient_id and off.canonical_ingredient_id in d.family_ids:
+            return True
+        # Also allow non-processed, non-excluded items whose title clearly matches the family (e.g. Brie/Oka for "cheese", Filets de poitrine for "chicken")
+        if off.prep_state not in ("processed", "non_food") and any(_phrase_matches_text(tok, hay) for tok in d.search_tokens):
+            return True
+        return False
+
+    # Freeform product search
+    return any(_phrase_matches_text(tok, hay) for tok in d.search_tokens)
+
+
 def filter_eligible_offers_for_branch(
     offers: list[NormalizedOffer],
     branch: BranchConfig,
     cfg: AppConfig,
     shopping_date: date,
+    *,
+    allow_freeform: bool = False,
 ) -> list[NormalizedOffer]:
     """Filter offers valid for *branch* on *shopping_date* respecting area verification, expiry, and memberships."""
     if not cfg.is_branch_in_area(branch):
@@ -296,10 +352,14 @@ def filter_eligible_offers_for_branch(
     eligible: list[NormalizedOffer] = []
 
     for off in offers:
-        if off.excluded_non_food or off.promo_ambiguous or off.review_required or off.checkout_price_unknown:
+        if off.excluded_non_food or off.promo_ambiguous or off.checkout_price_unknown:
             continue
-        if off.normalized_cents_per_basis is None or off.unit_basis == "unknown":
-            continue
+        if not allow_freeform:
+            if off.review_required or off.normalized_cents_per_basis is None or off.unit_basis == "unknown":
+                continue
+        else:
+            if off.effective_price_cents is None:
+                continue
         if off.location_scope.startswith("outside_laval"):
             continue
 
@@ -415,6 +475,26 @@ def _offer_to_lots(
             demand.ingredient_id, demand.quantity, demand.unit, offer_unit, nutrients
         )
         if demand_in_offer_unit is None:
+            if demand.match_mode in ("family", "freeform") and demand.unit == "count" and offer_unit == "g":
+                inc_offer = float(_category_increment_g(off.category_group, cfg))
+                dec_rate = Decimal(off.normalized_decimal_cents_per_basis or str(off.normalized_cents_per_basis or 0))
+                cost_inc = round_cents_decimal(dec_rate * Decimal(str(inc_offer)) / Decimal(str(basis_size)))
+                unit_disp = f"${(off.normalized_cents_per_basis or 0) / 100:.2f}/{off.unit_basis}"
+                lots.append(
+                    _SelectableLot(
+                        off,
+                        branch=branch,
+                        lot_qty_in_demand_unit=1.0,
+                        lot_cost_cents=cost_inc,
+                        pack_count_per_lot=1.0,
+                        lot_desc=f"~{int(round(inc_offer))} g est. pack (rate {unit_disp})",
+                        max_lots=off.quantity_limit,
+                        is_estimated=True,
+                        unit_price_display=unit_disp,
+                        price_match_proof=price_match_proof,
+                    )
+                )
+                return lots
             return []
 
         if offer_unit == "g":
@@ -472,15 +552,40 @@ def _offer_to_lots(
             )
         return lots
 
-    # Fixed package offer
+    # Fixed package offer (or unquantified freeform product priced per item/pack)
     if off.package_qty is None or off.package_unit is None or off.package_price_cents is None:
+        if demand.match_mode in ("family", "freeform") and off.effective_price_cents is not None:
+            unit_disp = (
+                f"${off.normalized_cents_per_basis / 100:.2f}/{off.unit_basis}"
+                if off.normalized_cents_per_basis is not None and off.unit_basis != "unknown"
+                else f"${off.effective_price_cents / 100:.2f}/item"
+            )
+            lot_qty = demand.quantity if demand.unit != "count" else 1.0
+            lots.append(
+                _SelectableLot(
+                    off,
+                    branch=branch,
+                    lot_qty_in_demand_unit=lot_qty,
+                    lot_cost_cents=off.effective_price_cents,
+                    pack_count_per_lot=1.0,
+                    lot_desc="1 pack/item (size not listed in ad)",
+                    max_lots=off.quantity_limit,
+                    is_estimated=True,
+                    unit_price_display=unit_disp,
+                    price_match_proof=price_match_proof,
+                )
+            )
+            return lots
         return []
 
     qty_in_demand = convert_quantity_explicit(
         demand.ingredient_id, off.package_qty, off.package_unit, demand.unit, nutrients
     )
     if qty_in_demand is None or qty_in_demand <= 0:
-        return []
+        if demand.match_mode in ("family", "freeform") and demand.unit == "count":
+            qty_in_demand = 1.0
+        else:
+            return []
 
     is_est = bool(off.is_baseline_estimate or off.is_stale_baseline)
     unit_disp = f"${(off.normalized_cents_per_basis or 0) / 100:.2f}/{off.unit_basis}"
@@ -1007,9 +1112,9 @@ def _build_item_comparisons(
         candidates: list[tuple[int, int, float, bool, BranchConfig, NormalizedOffer]] = []
         for br, br_offers in branch_offers_pairs:
             for off in br_offers:
-                if off.canonical_ingredient_id != d.ingredient_id:
+                if not offer_matches_demand(off, d):
                     continue
-                if off.normalized_cents_per_basis is None:
+                if d.match_mode == "canonical" and (off.review_required or off.normalized_cents_per_basis is None):
                     continue
                 lots = _offer_to_lots(off, br, d, nutrients, cfg)
                 if not lots:
@@ -1020,8 +1125,9 @@ def _build_item_comparisons(
                 checkout_cents = sum(lot.lot_cost_cents * count for lot, count in chosen)
                 pkgs = round(sum(lot.pack_count_per_lot * count for lot, count in chosen), 2)
                 is_est = bool(off.is_baseline_estimate or off.is_stale_baseline or any(lot.is_estimated for lot, _ in chosen))
+                unit_rank = off.normalized_cents_per_basis if off.normalized_cents_per_basis is not None else checkout_cents
                 candidates.append(
-                    (off.normalized_cents_per_basis, checkout_cents, pkgs, is_est, br, off)
+                    (unit_rank, checkout_cents, pkgs, is_est, br, off)
                 )
 
         if not candidates:
@@ -1033,6 +1139,17 @@ def _build_item_comparisons(
         u_norm, u_chk, _u_pkgs, u_est, u_br, u_off = best_unit
         c_norm, c_chk, c_pkgs, c_est, c_br, c_off = best_checkout
 
+        u_disp = (
+            f"${u_off.normalized_cents_per_basis / 100:.2f}/{u_off.unit_basis}"
+            if u_off.normalized_cents_per_basis is not None and u_off.unit_basis != "unknown"
+            else f"${u_chk / 100:.2f}/item"
+        )
+        c_disp = (
+            f"${c_off.normalized_cents_per_basis / 100:.2f}/{c_off.unit_basis}"
+            if c_off.normalized_cents_per_basis is not None and c_off.unit_basis != "unknown"
+            else f"${c_chk / 100:.2f}/item"
+        )
+
         out.append(
             ItemComparisonRecord(
                 ingredient_id=d.ingredient_id,
@@ -1041,7 +1158,7 @@ def _build_item_comparisons(
                 lowest_unit_price_banner=u_br.banner,
                 lowest_unit_price_branch=u_br.name,
                 lowest_unit_price_raw_name=u_off.raw_name,
-                lowest_unit_price_display=f"${u_norm / 100:.2f}/{u_off.unit_basis}",
+                lowest_unit_price_display=u_disp,
                 lowest_unit_price_cents_per_basis=u_norm,
                 lowest_unit_price_checkout_cents=u_chk,
                 lowest_unit_price_is_estimate=u_est,
@@ -1050,7 +1167,7 @@ def _build_item_comparisons(
                 lowest_checkout_raw_name=c_off.raw_name,
                 lowest_checkout_cents=c_chk,
                 lowest_checkout_packages=c_pkgs,
-                lowest_checkout_unit_price_display=f"${c_norm / 100:.2f}/{c_off.unit_basis}",
+                lowest_checkout_unit_price_display=c_disp,
                 lowest_checkout_is_estimate=c_est,
             )
         )
@@ -1083,18 +1200,23 @@ def optimize_checkout(
     # Map branch_id -> (best_branch_result, lots_by_ingredient_for_pair_evaluation)
     best_branch_lots: dict[str, tuple[BranchBasketResult, dict[str, list[_SelectableLot]]]] = {}
 
+    has_flexible = any(d.match_mode != "canonical" for d in net_demands)
+
     for br in branches:
-        br_offers = filter_eligible_offers_for_branch(offers, br, cfg, shopping_date)
+        br_offers = filter_eligible_offers_for_branch(
+            offers, br, cfg, shopping_date, allow_freeform=has_flexible
+        )
         branch_offers_pairs.append((br, br_offers))
         ord_lots: dict[str, list[_SelectableLot]] = {}
         for off in br_offers:
-            if not off.canonical_ingredient_id:
-                continue
             for d in net_demands:
-                if d.ingredient_id == off.canonical_ingredient_id:
-                    ord_lots.setdefault(d.ingredient_id, []).extend(
-                        _offer_to_lots(off, br, d, nutrients, cfg)
-                    )
+                if not offer_matches_demand(off, d):
+                    continue
+                if d.match_mode == "canonical" and (off.review_required or off.normalized_cents_per_basis is None):
+                    continue
+                ord_lots.setdefault(d.ingredient_id, []).extend(
+                    _offer_to_lots(off, br, d, nutrients, cfg)
+                )
 
         ord_res = _price_branch_from_offer_map(
             scenario_id=br.branch_id,

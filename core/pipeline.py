@@ -647,10 +647,210 @@ def cmd_demo(cfg: AppConfig, *, shopping_date: date | None = None) -> int:
     )
 
 
-def parse_freeform_item_spec(spec: str, nutrients: dict[str, "NutrientEntry"]) -> IngredientDemand:
-    """Parse `'ingredient_id:qty unit'` or bilingual text like `'poitrine de poulet desossee 1.5kg'`."""
+BROAD_FAMILY_SPECS: dict[str, dict[str, object]] = {
+    "chicken": {
+        "id": "family:chicken",
+        "label": "Chicken (all cuts)",
+        "aliases": ("chicken", "poulet", "volaille", "poultry"),
+        "family_ids": [
+            "chicken_breast_boneless_skinless_raw",
+            "chicken_breast_bone_in_skin_raw",
+            "chicken_thigh_boneless_skinless_raw",
+            "chicken_drumstick_bone_in_raw",
+            "chicken_whole_raw",
+        ],
+        "tokens": ["poulet", "chicken"],
+        "default_qty": 1000.0,
+        "default_unit": "g",
+    },
+    "beef": {
+        "id": "family:beef",
+        "label": "Beef (all cuts)",
+        "aliases": ("beef", "boeuf"),
+        "family_ids": ["ground_beef_lean_raw", "ground_beef_medium_raw", "beef_stew_cube_raw"],
+        "tokens": ["boeuf", "beef", "bifteck", "steak"],
+        "default_qty": 900.0,
+        "default_unit": "g",
+    },
+    "pork": {
+        "id": "family:pork",
+        "label": "Pork (all cuts)",
+        "aliases": ("pork", "porc"),
+        "family_ids": ["pork_tenderloin_raw", "pork_chop_bone_in_raw", "pork_ground_lean_raw"],
+        "tokens": ["porc", "pork"],
+        "default_qty": 900.0,
+        "default_unit": "g",
+    },
+    "cheese": {
+        "id": "family:cheese",
+        "label": "Cheese (all varieties)",
+        "aliases": ("cheese", "fromage"),
+        "family_ids": ["cheddar_cheese", "mozzarella_cheese", "cream_cheese"],
+        "tokens": ["fromage", "cheese"],
+        "default_qty": 400.0,
+        "default_unit": "g",
+    },
+    "yogurt": {
+        "id": "family:yogurt",
+        "label": "Yogurt (all varieties)",
+        "aliases": ("yogurt", "yogourt", "yaourt"),
+        "family_ids": ["greek_yogurt_plain_0pct", "yogurt_plain_2pct"],
+        "tokens": ["yogourt", "yogurt"],
+        "default_qty": 750.0,
+        "default_unit": "g",
+    },
+    "fish": {
+        "id": "family:fish",
+        "label": "Fish & Seafood",
+        "aliases": ("fish", "poisson", "seafood", "fruits de mer"),
+        "family_ids": ["salmon_atlantic_raw", "tilapia_raw", "cod_raw", "tuna_canned_water"],
+        "tokens": ["saumon", "salmon", "poisson", "fish", "thon", "tuna", "crevettes", "shrimp"],
+        "default_qty": 500.0,
+        "default_unit": "g",
+    },
+    "milk": {
+        "id": "family:milk",
+        "label": "Milk (all fat %)",
+        "aliases": ("milk", "lait"),
+        "family_ids": ["milk_2pct", "milk_1pct", "milk_whole_3_25pct"],
+        "tokens": ["lait", "milk"],
+        "default_qty": 2000.0,
+        "default_unit": "ml",
+    },
+    "rice": {
+        "id": "family:rice",
+        "label": "Rice (white or brown)",
+        "aliases": ("rice", "riz"),
+        "family_ids": ["white_rice_dry", "brown_rice_dry"],
+        "tokens": ["riz", "rice"],
+        "default_qty": 1000.0,
+        "default_unit": "g",
+    },
+    "bread": {
+        "id": "family:bread",
+        "label": "Bread",
+        "aliases": ("bread", "pain"),
+        "family_ids": ["whole_wheat_bread", "white_bread"],
+        "tokens": ["pain", "bread"],
+        "default_qty": 675.0,
+        "default_unit": "g",
+    },
+}
+
+# Lightweight EN <-> FR bilingual grocery synonym groups for arbitrary freeform searches
+BILINGUAL_SYNONYM_GROUPS: tuple[tuple[str, ...], ...] = (
+    ("coffee", "cafe"),
+    ("tea", "the"),
+    ("avocado", "avocat"),
+    ("shrimp", "crevette", "crevettes"),
+    ("strawberries", "strawberry", "fraise", "fraises"),
+    ("blueberries", "blueberry", "bleuet", "bleuets"),
+    ("raspberries", "raspberry", "framboise", "framboises"),
+    ("grapes", "raisin", "raisins"),
+    ("orange", "oranges"),
+    ("lemon", "citron"),
+    ("lime", "limes"),
+    ("watermelon", "melon d'eau"),
+    ("mango", "mangue"),
+    ("pineapple", "ananas"),
+    ("pear", "poire"),
+    ("peach", "peche"),
+    ("butter", "beurre"),
+    ("peanut butter", "beurre d'arachide", "beurre arachide"),
+    ("bacon",),
+    ("ham", "jambon"),
+    ("turkey", "dinde"),
+    ("steak", "bifteck"),
+    ("sausage", "saucisse"),
+    ("hot dog", "saucisse fume"),
+    ("cucumber", "concombre"),
+    ("tomato", "tomatoes", "tomate", "tomates"),
+    ("lettuce", "laitue"),
+    ("spinach", "epinard", "epinards"),
+    ("pepper", "peppers", "poivron", "poivrons"),
+    ("mushroom", "mushrooms", "champignon", "champignons"),
+    ("garlic", "ail"),
+    ("onion", "onions", "oignon", "oignons"),
+    ("potato", "potatoes", "patate", "pomme de terre", "pommes de terre"),
+    ("sweet potato", "patate douce"),
+    ("celery", "celeri"),
+    ("cauliflower", "chou-fleur"),
+    ("cabbage", "chou"),
+    ("flour", "farine"),
+    ("sugar", "sucre"),
+    ("oats", "oatmeal", "avoine"),
+    ("cereal", "cereales"),
+    ("pasta", "pates"),
+    ("soup", "soupe"),
+    ("mayo", "mayonnaise"),
+    ("chips", "croustilles"),
+    ("cookies", "cookie", "biscuits", "biscuit"),
+    ("ice cream", "creme glacee"),
+    ("juice", "jus"),
+    ("water", "eau"),
+    ("sparkling water", "eau petillante"),
+    ("honey", "miel"),
+    ("maple syrup", "sirop d'erable"),
+    ("oil", "huile"),
+    ("olive oil", "huile d'olive"),
+    ("tuna", "thon"),
+    ("salmon", "saumon"),
+    ("cream", "creme"),
+    ("sour cream", "creme sure"),
+    ("cream cheese", "fromage a la creme"),
+    ("hummus", "houmous"),
+    ("chocolate", "chocolat"),
+    ("jam", "confiture"),
+    ("crackers", "craquelins"),
+    ("pizza",),
+    ("fries", "frites"),
+    ("bagel", "bagels"),
+    ("tortilla", "tortillas"),
+)
+
+
+def _strip_size_tokens(text: str) -> str:
+    """Remove trailing/embedded quantity tokens like `1.5kg`, `12 un`, `2 L` to isolate the product query."""
     import re
-    from core.normalizer import map_canonical_ingredient, parse_multipack_or_size
+
+    cleaned = re.sub(
+        r"\b\d+\s*[x×]\s*\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|oz|lb|lbs)\b",
+        " ",
+        text,
+        flags=re.I,
+    )
+    cleaned = re.sub(
+        r"\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|oz|lb|lbs|un|ea|ch|pack|pk|count|units?)\b",
+        " ",
+        cleaned,
+        flags=re.I,
+    )
+    return " ".join(cleaned.split()).strip(" -,:;")
+
+
+def _expand_bilingual_tokens(phrase: str) -> list[str]:
+    """Expand an arbitrary grocery phrase with EN <-> FR synonyms for Flipp & cache matching."""
+    from core.normalizer import strip_accents
+
+    norm = strip_accents(phrase).strip()
+    if not norm:
+        return []
+    tokens: list[str] = [norm]
+    norm_singular = norm[:-1] if len(norm) >= 4 and norm.endswith("s") else norm
+
+    for group in BILINGUAL_SYNONYM_GROUPS:
+        g_norm = [strip_accents(x) for x in group]
+        if norm in g_norm or norm_singular in g_norm:
+            for alt in g_norm:
+                if alt not in tokens:
+                    tokens.append(alt)
+    return tokens
+
+
+def parse_freeform_item_spec(spec: str, nutrients: dict[str, "NutrientEntry"]) -> IngredientDemand:
+    """Classify and parse any item spec: canonical ID, bilingual staple, broad family (`chicken`), or arbitrary product (`oreos`)."""
+    import re
+    from core.normalizer import map_canonical_ingredient, parse_multipack_or_size, strip_accents
 
     text = spec.strip()
     if not text:
@@ -663,31 +863,165 @@ def parse_freeform_item_spec(spec: str, nutrients: dict[str, "NutrientEntry"]) -
         if ing_id in nutrients:
             qty, unit, _ = parse_multipack_or_size(right.strip())
             if qty is not None and unit is not None:
-                return IngredientDemand(ingredient_id=ing_id, quantity=qty, unit=unit)
+                return IngredientDemand(
+                    ingredient_id=ing_id,
+                    quantity=qty,
+                    unit=unit,
+                    display_label=text,
+                    match_mode="canonical",
+                )
             m_num = re.search(r"(\d+(?:[.,]\d+)?)", right)
             if m_num:
-                return IngredientDemand(ingredient_id=ing_id, quantity=float(m_num.group(1).replace(",", ".")), unit="g")
+                return IngredientDemand(
+                    ingredient_id=ing_id,
+                    quantity=float(m_num.group(1).replace(",", ".")),
+                    unit="g",
+                    display_label=text,
+                    match_mode="canonical",
+                )
 
-    # Format 2: Bilingual product + quantity (e.g. `poitrine de poulet desossee 1.5kg`, `oeufs 12 un`, `lait 2L`)
     qty, unit, _ = parse_multipack_or_size(text)
+    core_phrase = _strip_size_tokens(text) or text
+    na_core = strip_accents(core_phrase).strip()
+
+    # Format 2: Broad family check BEFORE strict canonical mapping (so generic `chicken`, `cheese`, `milk` match all varieties!)
+    for fam in BROAD_FAMILY_SPECS.values():
+        aliases = fam["aliases"]
+        if na_core in aliases:  # type: ignore[operator]
+            fam_qty = qty if (qty is not None and unit is not None) else float(fam["default_qty"])  # type: ignore[arg-type]
+            fam_unit = unit if (qty is not None and unit is not None) else str(fam["default_unit"])
+            return IngredientDemand(
+                ingredient_id=str(fam["id"]),
+                quantity=fam_qty,
+                unit=fam_unit,  # type: ignore[arg-type]
+                display_label=f"{fam['label']}",
+                match_mode="family",
+                family_ids=list(fam["family_ids"]),  # type: ignore[arg-type]
+                search_tokens=list(fam["tokens"]),  # type: ignore[arg-type]
+            )
+
+    # Format 3: Strict canonical bilingual staple (e.g. `poitrine de poulet desossee 1.5kg`, `oeufs 12 un`, `lait 2% 2L`)
     canon_id, _, _, _, _, _ = map_canonical_ingredient(text)
     if canon_id is None:
-        # Check if user passed raw canonical_id without colon
         tok = text.split()[0].strip()
         if tok in nutrients:
             canon_id = tok
-    if canon_id is None:
-        raise ValueError(
-            f"Could not map {spec!r} to a known ingredient. Try a canonical ID from data/nutrients.csv (e.g. 'chicken_breast_boneless_skinless_raw:1500g') or a bilingual description (e.g. 'poulet desosse 1.5kg')."
+    if canon_id is not None:
+        if qty is None or unit is None:
+            entry = nutrients.get(canon_id)
+            if entry and entry.grams_per_unit and not entry.grams_per_100ml and entry.prep_state in ("raw", "ready_to_eat") and canon_id in ("eggs_whole_raw", "english_cucumber_raw", "broccoli_raw"):
+                return IngredientDemand(ingredient_id=canon_id, quantity=1.0, unit="count", display_label=core_phrase, match_mode="canonical")
+            if entry and entry.grams_per_100ml:
+                return IngredientDemand(ingredient_id=canon_id, quantity=1000.0, unit="ml", display_label=core_phrase, match_mode="canonical")
+            return IngredientDemand(ingredient_id=canon_id, quantity=500.0, unit="g", display_label=core_phrase, match_mode="canonical")
+        return IngredientDemand(ingredient_id=canon_id, quantity=qty, unit=unit, display_label=core_phrase, match_mode="canonical")
+
+    # Format 4: Arbitrary freeform grocery item (e.g. `oreos`, `coffee`, `avocado`, `peanut butter`, `steak 500g`)
+    slug = re.sub(r"[^a-z0-9]+", "_", na_core).strip("_") or "item"
+    tokens = _expand_bilingual_tokens(core_phrase)
+    if qty is not None and unit is not None:
+        return IngredientDemand(
+            ingredient_id=f"item:{slug}",
+            quantity=qty,
+            unit=unit,
+            display_label=core_phrase,
+            match_mode="freeform",
+            search_tokens=tokens,
         )
-    if qty is None or unit is None:
-        entry = nutrients.get(canon_id)
-        if entry and entry.grams_per_unit and not entry.grams_per_100ml and entry.prep_state in ("raw", "ready_to_eat") and canon_id in ("eggs_whole_raw", "english_cucumber_raw", "broccoli_raw"):
-            return IngredientDemand(ingredient_id=canon_id, quantity=1.0, unit="count")
-        if entry and entry.grams_per_100ml:
-            return IngredientDemand(ingredient_id=canon_id, quantity=1000.0, unit="ml")
-        return IngredientDemand(ingredient_id=canon_id, quantity=500.0, unit="g")
-    return IngredientDemand(ingredient_id=canon_id, quantity=qty, unit=unit)
+    return IngredientDemand(
+        ingredient_id=f"item:{slug}",
+        quantity=1.0,
+        unit="count",
+        display_label=core_phrase,
+        match_mode="freeform",
+        search_tokens=tokens,
+    )
+
+
+def fetch_on_demand_flipp_for_demands(
+    cfg: AppConfig,
+    storage: GroceryStorage,
+    demands: list[IngredientDemand],
+    existing_offers: list[NormalizedOffer],
+    shopping_date: date,
+) -> tuple[list[NormalizedOffer], list[str]]:
+    """Run targeted live Flipp queries for any demands with 0 active matches in *existing_offers*."""
+    from core.optimizer import _canonical_banner, filter_eligible_offers_for_branch, offer_matches_demand
+
+    if not demands:
+        return existing_offers, []
+
+    verified_branches = [
+        b
+        for b in cfg.enabled_branches()
+        if cfg.is_branch_in_area(b)
+        and (_canonical_banner(b.banner) != "costco" or cfg.household.has_costco_membership)
+    ]
+    active_pool: list[NormalizedOffer] = []
+    seen_obs: set[str] = set()
+    for br in verified_branches:
+        for o in filter_eligible_offers_for_branch(existing_offers, br, cfg, shopping_date, allow_freeform=True):
+            if o.observation_key not in seen_obs:
+                seen_obs.add(o.observation_key)
+                active_pool.append(o)
+
+    queries_to_fetch: list[str] = []
+    for d in demands:
+        has_match = any(
+            offer_matches_demand(o, d)
+            and (d.match_mode != "canonical" or (not o.review_required and o.normalized_cents_per_basis is not None))
+            for o in active_pool
+        )
+        if has_match:
+            continue
+        toks = d.search_tokens or _expand_bilingual_tokens(d.display_label or d.ingredient_id.replace("_", " "))
+        for tok in toks[:2]:
+            if tok and tok not in queries_to_fetch:
+                queries_to_fetch.append(tok)
+    queries_to_fetch = queries_to_fetch[:12]
+    if not queries_to_fetch:
+        return existing_offers, []
+
+    now = datetime.now(timezone.utc)
+    snapshot_week = thursday_snapshot_week(shopping_date)
+
+    async def _run() -> tuple[list[RawOffer], SourceRunRecord]:
+        async with PoliteHttpClient(
+            user_agent=cfg.http.user_agent,
+            timeout_seconds=cfg.http.timeout_seconds,
+            max_retries=cfg.http.max_retries,
+            min_interval_per_host=cfg.http.min_interval_per_host_seconds,
+        ) as client:
+            return await fetch_flipp_offers(
+                client,
+                postal_code=cfg.location.compact_postal_code,
+                queries=queries_to_fetch,
+                observed_at=now,
+            )
+
+    try:
+        raw_offers, run_rec = asyncio.run(_run())
+    except Exception:
+        return existing_offers, []
+
+    if not raw_offers:
+        return existing_offers, queries_to_fetch
+
+    new_norm = [normalize_offer(r, snapshot_week) for r in raw_offers]
+    storage.save_snapshot(
+        run_id=f"ondemand-{snapshot_week}-{uuid.uuid4().hex[:8]}",
+        started_at=now,
+        shopping_date=shopping_date,
+        snapshot_week=snapshot_week,
+        postal_code=cfg.location.compact_postal_code,
+        mode="live",
+        offers=new_norm,
+        source_runs=[run_rec],
+    )
+    by_key = {o.observation_key: o for o in existing_offers}
+    for o in new_norm:
+        by_key[o.observation_key] = o
+    return list(by_key.values()), queries_to_fetch
 
 
 def build_macro_driven_basket(
@@ -887,12 +1221,17 @@ def cmd_shop(
 
     if items:
         demands = [parse_freeform_item_spec(spec, nutrients) for spec in items]
+        queried_live: list[str] = []
         with GroceryStorage(db_path) as st:
             offers, runs = _load_or_pull_offers(cfg, st, shopping_date, use_fixture=use_fixture, skip_pull=not pull_first)
+            if not use_fixture:
+                offers, queried_live = fetch_on_demand_flipp_for_demands(cfg, st, demands, offers, shopping_date)
         summary = optimize_checkout(demands, pantry.items, offers, nutrients, cfg, shopping_date)
         print(f"Custom Item Basket ({shopping_date}, {cfg.location.postal_code}, {'FIXTURE' if use_fixture else 'LIVE'}):")
+        if queried_live:
+            print(f"  - On-demand live Flipp queries: {', '.join(queried_live)}")
         for d in demands:
-            print(f"  - Demand: {d.ingredient_id} = {d.quantity:g} {d.unit}")
+            print(f"  - Demand [{d.match_mode}]: {d.display_label or d.ingredient_id} ({d.ingredient_id}) = {d.quantity:g} {d.unit}")
         _print_optimization_summary(summary)
         if output_md:
             shortlist = build_value_shortlist(offers, pantry.items, nutrients, cfg, shopping_date)

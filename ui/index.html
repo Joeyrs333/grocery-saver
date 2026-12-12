@@ -567,7 +567,7 @@
           <span class="status-msg">⌘ / Ctrl + Enter to compare</span>
         </div>
         <p class="hint">
-          Comma- or line-separated items in French, English, or canonical IDs — e.g. <code>poitrine de poulet desossee 1.5kg</code>, <code>oeufs 12 un</code>, <code>lait 2L</code>.
+          Type any item in English or French — broad words (<code>chicken</code>, <code>cheese</code>), random products (<code>coffee</code>, <code>oreos</code>, <code>avocado</code>), or exact cuts (<code>poitrine de poulet desossee 1.5kg</code>).
         </p>
         <div class="chips">
           <span class="chip" onclick="addSampleItem('poitrine de poulet desossee 1.5kg')">+ Chicken breast 1.5kg</span>
@@ -1080,17 +1080,27 @@ async function shopItems() {
     });
     renderSources(res.source_runs);
     let extra = res.notice ? `<div class="notice-bar"><strong>Note:</strong> ${esc(res.notice)}</div>` : "";
+    if (res.demands && res.demands.length) {
+      const modeBadge = m => m === "family" ? "family" : (m === "freeform" ? "product search" : "exact");
+      const pills = res.demands.map(d =>
+        `<span class="badge ${d.match_mode === 'canonical' ? '' : 'neutral'}">${esc(d.display_label || d.ingredient_id)} · ${modeBadge(d.match_mode)}</span>`
+      ).join(" ");
+      const liveNote = (res.live_fetched_terms && res.live_fetched_terms.length)
+        ? `<span class="subtext">Live Flipp search fetched: ${esc(res.live_fetched_terms.join(", "))}</span>`
+        : "";
+      extra += `<div class="card" style="padding:12px 18px;"><div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">${pills}</div>${liveNote}</div>`;
+    }
     if (res.best_available_by_item && res.best_available_by_item.length) {
       const bRows = res.best_available_by_item.map(b => `<tr>
-        <td><code>${esc(b.ingredient_id)}</code></td>
+        <td><strong>${esc(b.display_label || b.ingredient_id)}</strong><span class="subtext"><code>${esc(b.ingredient_id)}</code></span></td>
         <td>${b.banner ? `<strong>${esc(b.banner)}</strong>` : '<span class="badge bad">None</span>'}</td>
         <td>${esc(b.raw_name)}</td>
         <td class="num">${b.effective_price_cents != null ? fmtCad(b.effective_price_cents) : "—"}</td>
         <td class="num">${b.normalized_cents_per_basis != null ? `${fmtCad(b.normalized_cents_per_basis)}/${esc(b.unit_basis)}` : "—"}</td>
         <td>${esc(b.valid_to || "—")}</td>
       </tr>`).join("");
-      extra += `<details class="disclosure">
-        <summary>Best Active Laval Flyer Offer Per Item <span class="badge">${res.best_available_by_item.filter(x => x.banner).length} / ${res.best_available_by_item.length}</span></summary>
+      extra += `<details class="disclosure" open>
+        <summary>Best Active Flyer Deal Per Item <span class="badge">${res.best_available_by_item.filter(x => x.banner).length} / ${res.best_available_by_item.length}</span></summary>
         <div class="disclosure-body"><div class="table-wrap">
           <table><thead><tr><th>Item</th><th>Banner</th><th>Product</th><th class="num">Ad Price</th><th class="num">Unit Rate</th><th>Valid To</th></tr></thead><tbody>${bRows}</tbody></table>
         </div></div>
