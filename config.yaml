@@ -6,6 +6,7 @@ location:
   city: "Laval"
   province: "QC"
   timezone: "America/Toronto"
+  include_montreal: true
 
 # Explicit date YYYY-MM-DD, "today" (active flyers today in America/Toronto), or "auto_thursday".
 planned_shopping_date: "today"
@@ -211,6 +212,8 @@ branches:
     catalog_adapter: "fruiterie_440"
     enabled: true
     local_laval: false
+    verified_laval: false
+    region: "other"
 
   - branch_id: "marche_440_laval"
     banner: "Marché 440"
@@ -465,32 +468,155 @@ branches:
     local_laval: true
     verified_laval: true
 
-  # --- Outside-Laval H7X Regional Banners (Tracked & Flagged Outside Laval — Excluded from Laval Rankings) ---
+  # --- Verified Montréal Branches (Eligible when location.include_montreal is true) ---
   - branch_id: "marches_tradition_outside"
     banner: "Les Marchés Tradition"
-    name: "Les Marchés Tradition (Montréal-Nord — hors Laval)"
+    name: "Les Marchés Tradition (Montréal-Nord)"
     address: "Montréal-Nord, QC"
     postal_code: ""
     store_id: null
     catalog_adapter: "flipp_only"
     enabled: true
     local_laval: false
-    verified_laval: false
+    verified_laval: true
+    region: "montreal"
 
   - branch_id: "btrust_outside"
     banner: "Btrust Supermarket"
-    name: "Btrust Supermarket (LaSalle / Montréal — hors Laval)"
+    name: "Btrust Supermarket (LaSalle / Montréal)"
     address: "LaSalle, Montréal, QC"
     postal_code: ""
     store_id: null
     catalog_adapter: "flipp_only"
     enabled: true
     local_laval: false
-    verified_laval: false
+    verified_laval: true
+    region: "montreal"
 
+  - branch_id: "kim_phat_outside"
+    banner: "Kim Phat"
+    name: "Kim Phat (Montréal)"
+    address: "Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "bonanza_outside"
+    banner: "Bonanza"
+    name: "Marché Lalumière Bonanza (Saint-Léonard / Montréal)"
+    address: "Saint-Léonard, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "marche_ct_outside"
+    banner: "Marché C & T"
+    name: "Marché C & T (Saint-Laurent / Montréal)"
+    address: "12200, boul. Laurentien, Montréal, QC"
+    postal_code: "H4K 1M9"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "marche_fu_tai_outside"
+    banner: "Marché Fu Tai"
+    name: "Marché Fu Tai (Côte-des-Neiges / Montréal)"
+    address: "6700, ch. de la Côte-des-Neiges, Montréal, QC"
+    postal_code: "H3S 2B2"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "marche_nuvo_outside"
+    banner: "Marché Nuvo"
+    name: "Marché Nuvo (Montréal)"
+    address: "Rue Jean-Talon, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "marche_salaberry_outside"
+    banner: "Marché Salaberry"
+    name: "Marché Salaberry (Montréal)"
+    address: "11847, boul. Laurentien, Montréal, QC"
+    postal_code: "H4J 2M1"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "marche_sheng_tai_outside"
+    banner: "Marché Sheng Tai"
+    name: "Marché Sheng Tai (Dollard-des-Ormeaux / Montréal)"
+    address: "4850, boul. des Sources, Dollard-des-Ormeaux, QC"
+    postal_code: "H8Y 3C7"
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "tnt_outside"
+    banner: "T&T Supermarket"
+    name: "T&T Supermarket (Saint-Laurent / Montréal)"
+    address: "Montréal / Saint-Laurent, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "val_mont_outside"
+    banner: "Val-Mont"
+    name: "Épicerie Val-Mont (Montréal)"
+    address: "2018, av. Mont-Royal Est, Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  - branch_id: "bio_terre_outside"
+    banner: "Bio Terre"
+    name: "Bio Terre (Montréal)"
+    address: "Montréal, QC"
+    postal_code: ""
+    store_id: null
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: false
+    verified_laval: true
+    region: "montreal"
+
+  # --- Outside Laval & Montréal (Tracked & Flagged Only) ---
   - branch_id: "fruiterie_potager_outside"
     banner: "Fruiterie Potager"
-    name: "Fruiterie Potager (Saint-Eustache / Blainville — hors Laval)"
+    name: "Fruiterie Potager (Saint-Eustache / Blainville — hors zone)"
     address: "Saint-Eustache / Blainville, QC"
     postal_code: ""
     store_id: null
@@ -498,120 +624,11 @@ branches:
     enabled: true
     local_laval: false
     verified_laval: false
-
-  - branch_id: "kim_phat_outside"
-    banner: "Kim Phat"
-    name: "Kim Phat (Montréal / Brossard — hors Laval)"
-    address: "Montréal, QC"
-    postal_code: ""
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "bonanza_outside"
-    banner: "Bonanza"
-    name: "Marché Lalumière Bonanza (Saint-Léonard / Montréal — hors Laval)"
-    address: "Saint-Léonard, Montréal, QC"
-    postal_code: ""
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "marche_ct_outside"
-    banner: "Marché C & T"
-    name: "Marché C & T (Saint-Laurent — hors Laval)"
-    address: "12200, boul. Laurentien, Montréal, QC"
-    postal_code: "H4K 1M9"
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "marche_fu_tai_outside"
-    banner: "Marché Fu Tai"
-    name: "Marché Fu Tai (Côte-des-Neiges — hors Laval)"
-    address: "6700, ch. de la Côte-des-Neiges, Montréal, QC"
-    postal_code: "H3S 2B2"
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "marche_nuvo_outside"
-    banner: "Marché Nuvo"
-    name: "Marché Nuvo (Montréal — hors Laval)"
-    address: "Rue Jean-Talon, Montréal, QC"
-    postal_code: ""
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "marche_salaberry_outside"
-    banner: "Marché Salaberry"
-    name: "Marché Salaberry (Montréal — hors Laval)"
-    address: "11847, boul. Laurentien, Montréal, QC"
-    postal_code: "H4J 2M1"
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "marche_sheng_tai_outside"
-    banner: "Marché Sheng Tai"
-    name: "Marché Sheng Tai (Dollard-des-Ormeaux — hors Laval)"
-    address: "4850, boul. des Sources, Dollard-des-Ormeaux, QC"
-    postal_code: "H8Y 3C7"
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "tnt_outside"
-    banner: "T&T Supermarket"
-    name: "T&T Supermarket (Saint-Laurent — hors Laval)"
-    address: "Montréal / Saint-Laurent, QC"
-    postal_code: ""
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "val_mont_outside"
-    banner: "Val-Mont"
-    name: "Épicerie Val-Mont (Montréal — hors Laval)"
-    address: "2018, av. Mont-Royal Est, Montréal, QC"
-    postal_code: ""
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
-
-  - branch_id: "bio_terre_outside"
-    banner: "Bio Terre"
-    name: "Bio Terre (Montréal — hors Laval)"
-    address: "Montréal, QC"
-    postal_code: ""
-    store_id: null
-    catalog_adapter: "flipp_only"
-    enabled: true
-    local_laval: false
-    verified_laval: false
+    region: "other"
 
   - branch_id: "biotope_outside"
     banner: "Biotope Aliments Santé"
-    name: "Biotope Aliments Santé (Vaudreuil-Dorion — hors Laval)"
+    name: "Biotope Aliments Santé (Vaudreuil-Dorion — hors zone)"
     address: "Vaudreuil-Dorion, QC"
     postal_code: ""
     store_id: null
@@ -619,21 +636,23 @@ branches:
     enabled: true
     local_laval: false
     verified_laval: false
+    region: "other"
 
   - branch_id: "ki_nature_outside"
     banner: "Ki Nature & Santé"
-    name: "Ki Nature & Santé (hors Laval)"
-    address: "Hors Laval, QC"
+    name: "Ki Nature & Santé (hors zone)"
+    address: "Hors Laval/Montréal, QC"
     postal_code: ""
     store_id: null
     catalog_adapter: "flipp_only"
     enabled: true
     local_laval: false
     verified_laval: false
+    region: "other"
 
   - branch_id: "la_moisson_outside"
     banner: "La Moisson"
-    name: "La Moisson (Sainte-Thérèse — hors Laval)"
+    name: "La Moisson (Sainte-Thérèse — hors zone)"
     address: "Sainte-Thérèse, QC"
     postal_code: ""
     store_id: null
@@ -641,10 +660,11 @@ branches:
     enabled: true
     local_laval: false
     verified_laval: false
+    region: "other"
 
   - branch_id: "le_panier_vert_outside"
     banner: "Le Panier Vert"
-    name: "Le Panier Vert (Châteauguay — hors Laval)"
+    name: "Le Panier Vert (Châteauguay — hors zone)"
     address: "157, boul. Saint-Jean-Baptiste, Châteauguay, QC"
     postal_code: ""
     store_id: null
@@ -652,3 +672,4 @@ branches:
     enabled: true
     local_laval: false
     verified_laval: false
+    region: "other"

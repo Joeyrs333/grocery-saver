@@ -287,8 +287,8 @@ def filter_eligible_offers_for_branch(
     cfg: AppConfig,
     shopping_date: date,
 ) -> list[NormalizedOffer]:
-    """Filter offers valid for *branch* on *shopping_date* respecting Laval verification, expiry, and memberships."""
-    if not (branch.local_laval and branch.verified_laval):
+    """Filter offers valid for *branch* on *shopping_date* respecting area verification, expiry, and memberships."""
+    if not cfg.is_branch_in_area(branch):
         return []
     if _canonical_banner(branch.banner) == "costco" and not cfg.household.has_costco_membership:
         return []
@@ -948,16 +948,16 @@ def _collect_flagged_offers(
     cfg: AppConfig,
     shopping_date: date,
 ) -> tuple[list[FlaggedOfferRecord], list[FlaggedOfferRecord]]:
-    """Collect outside-Laval/unverified offers (e.g. Bonanza, T&T) and Costco watchlist items."""
+    """Collect outside-area/unverified offers and Costco watchlist items."""
     verified_banners = {
         _canonical_banner(b.banner)
         for b in cfg.enabled_branches()
-        if b.local_laval and b.verified_laval
+        if cfg.is_branch_in_area(b)
     }
     unverified_branch_ids = {
         b.branch_id
         for b in cfg.branches
-        if not (b.local_laval and b.verified_laval)
+        if not cfg.is_branch_in_area(b)
     }
     outside_or_unverified: list[FlaggedOfferRecord] = []
     costco_watchlist: list[FlaggedOfferRecord] = []
@@ -1072,8 +1072,7 @@ def optimize_checkout(
     branches = [
         b
         for b in cfg.enabled_branches()
-        if b.local_laval
-        and b.verified_laval
+        if cfg.is_branch_in_area(b)
         and (_canonical_banner(b.banner) != "costco" or cfg.household.has_costco_membership)
     ]
 

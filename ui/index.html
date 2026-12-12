@@ -530,8 +530,13 @@
       <div class="toolbar">
         <div class="control-inline">
           <select id="data-mode" aria-label="Price Snapshot" onchange="onModeChange()">
-            <option value="live">Live Laval (H7X)</option>
-            <option value="fixture">Offline Demo</option>
+            <option value="live">Live</option>
+            <option value="fixture">Demo</option>
+          </select>
+          <span class="divider"></span>
+          <select id="area-mode" aria-label="Store Area">
+            <option value="laval_mtl">Laval + MTL</option>
+            <option value="laval_only">Laval only</option>
           </select>
           <span class="divider"></span>
           <input id="shopping-date" type="date" aria-label="Shopping Date" />
@@ -756,6 +761,7 @@ async function loadState() {
     initializedMode = true;
     const modeSel = document.getElementById("data-mode");
     modeSel.value = appState.db_counts.live_observations > 0 ? "live" : "fixture";
+    document.getElementById("area-mode").value = appState.location.include_montreal ? "laval_mtl" : "laval_only";
     onModeChange();
   } else if (!document.getElementById("shopping-date").value) {
     onModeChange();
@@ -1063,10 +1069,12 @@ async function shopItems() {
   st.textContent = "Comparing Laval stores...";
   const raw = document.getElementById("items-input").value.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
   const useFixture = document.getElementById("data-mode").value === "fixture";
+  const includeMtl = document.getElementById("area-mode").value === "laval_mtl";
   try {
     const res = await api("/api/shop/items", "POST", {
       items: raw,
       use_fixture: useFixture,
+      include_montreal: includeMtl,
       pull_first: useFixture && appState.db_counts.demo_observations === 0,
       shopping_date: document.getElementById("shopping-date").value,
     });
@@ -1099,6 +1107,7 @@ async function shopMacros() {
   const st = document.getElementById("macros-status");
   st.textContent = "Building macro basket...";
   const useFixture = document.getElementById("data-mode").value === "fixture";
+  const includeMtl = document.getElementById("area-mode").value === "laval_mtl";
   try {
     const res = await api("/api/shop/macros", "POST", {
       calories_kcal: parseFloat(document.getElementById("m-kcal").value),
@@ -1108,6 +1117,7 @@ async function shopMacros() {
       cad_budget: parseFloat(document.getElementById("m-budget").value),
       use_llm: document.getElementById("m-llm").checked,
       use_fixture: useFixture,
+      include_montreal: includeMtl,
       pull_first: useFixture && appState.db_counts.demo_observations === 0,
       shopping_date: document.getElementById("shopping-date").value,
     });

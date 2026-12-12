@@ -76,6 +76,7 @@ def _build_state_payload(cfg: AppConfig) -> dict[str, Any]:
             "postal_code": cfg.location.postal_code,
             "city": cfg.location.city,
             "province": cfg.location.province,
+            "include_montreal": cfg.location.include_montreal,
         },
         "default_shopping_date": cfg.shopping_date().isoformat(),
         "household": {
@@ -148,8 +149,7 @@ def _best_available_deals(
     verified_branches = [
         b
         for b in cfg.enabled_branches()
-        if b.local_laval
-        and b.verified_laval
+        if cfg.is_branch_in_area(b)
         and (_canonical_banner(b.banner) != "costco" or cfg.household.has_costco_membership)
     ]
     seen_obs: set[str] = set()
@@ -186,6 +186,10 @@ def _best_available_deals(
 def dispatch_post(raw_path: str, body: dict[str, Any], cfg: AppConfig) -> tuple[int, dict[str, Any]]:
     """Handle POST API requests and return `(status_code, json_dict)`."""
     path = raw_path.split("?", 1)[0]
+    if body.get("include_montreal") is not None:
+        cfg = cfg.model_copy(
+            update={"location": cfg.location.model_copy(update={"include_montreal": bool(body["include_montreal"])})}
+        )
     use_fixture = bool(body.get("use_fixture", True))
     pull_first = bool(body.get("pull_first", False))
     s_date = cfg.shopping_date(body.get("shopping_date") or None)

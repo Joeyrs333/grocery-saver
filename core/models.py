@@ -95,6 +95,7 @@ class LocationConfig(BaseModel):
     city: str = "Laval"
     province: str = "QC"
     timezone: str = "America/Toronto"
+    include_montreal: bool = False
 
     @property
     def compact_postal_code(self) -> str:
@@ -198,6 +199,7 @@ class BranchConfig(BaseModel):
     enabled: bool = True
     local_laval: bool = True
     verified_laval: bool = True
+    region: Literal["laval", "montreal", "other"] = "laval"
     price_match_policy: PriceMatchPolicy = Field(default_factory=PriceMatchPolicy)
 
 
@@ -264,6 +266,14 @@ class AppConfig(BaseModel):
 
     def enabled_branches(self) -> list[BranchConfig]:
         return [b for b in self.branches if b.enabled]
+
+    def is_branch_in_area(self, branch: BranchConfig) -> bool:
+        """Return True when *branch* is a verified Laval branch, or a verified Montréal branch if enabled."""
+        if branch.local_laval and branch.verified_laval:
+            return True
+        if self.location.include_montreal and branch.region == "montreal" and branch.verified_laval:
+            return True
+        return False
 
 
 def _load_dotenv_if_present(dotenv_path: Path) -> None:

@@ -84,11 +84,18 @@ def test_laval_branches_configured_and_bonanza_tnt_flagged_outside_laval() -> No
     ):
         assert expected in branch_ids
 
-    # Outside-Laval entries are tracked explicitly with local_laval=False so they stay flagged
-    for outside_id in ("bonanza_outside", "tnt_outside", "kim_phat_outside", "la_moisson_outside"):
-        b = next(x for x in cfg.branches if x.branch_id == outside_id)
+    # Montréal entries are tracked honestly as region='montreal' (local_laval=False),
+    # while non-Laval/non-Montréal entries are region='other' (verified_laval=False)
+    for mtl_id in ("bonanza_outside", "tnt_outside", "kim_phat_outside"):
+        b = next(x for x in cfg.branches if x.branch_id == mtl_id)
         assert b.local_laval is False
-        assert b.verified_laval is False
+        assert b.region == "montreal"
+    la_moisson = next(x for x in cfg.branches if x.branch_id == "la_moisson_outside")
+    assert la_moisson.local_laval is False
+    assert la_moisson.region == "other"
+
+    # Verify strict Laval-only mode flags Bonanza & T&T as outside_laval_or_unverified
+    cfg.location.include_montreal = False
 
     walmart = next(b for b in cfg.branches if b.branch_id == "walmart_laval")
     assert walmart.store_id == "3189"
@@ -162,6 +169,12 @@ def test_laval_branches_configured_and_bonanza_tnt_flagged_outside_laval() -> No
     aubut_res = next(r for r in summary.incomplete_single_store if r.branch_id == "aubut_laval")
     assert aubut_res.prices_retrieved is False
     assert aubut_res.source_status_note == "No prices retrieved"
+
+    # With include_montreal=True (default in config.yaml), Montréal stores (T&T) become eligible
+    cfg.location.include_montreal = True
+    summary_mtl = optimize_checkout(demands, [], offers, nutrients, cfg, s_date)
+    comp_mtl = {c.ingredient_id: c for c in summary_mtl.item_comparisons}
+    assert comp_mtl["white_rice_dry"].lowest_checkout_banner == "T&T Supermarket"
 
 
 def test_costco_eligibility_watchlist_stale_estimate_and_save4_unknown() -> None:
