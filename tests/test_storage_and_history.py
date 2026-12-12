@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
 from pathlib import Path
+from threading import Barrier
 
 from core.models import SourceRunRecord, load_config
 from core.normalizer import normalize_offer
@@ -46,6 +48,35 @@ def test_idempotent_second_run_does_not_inflate_counts(tmp_path: Path) -> None:
         )
         assert st.count_observations() == c1
         assert st.count_observations("2026-12-10") == s1_week
+
+
+def test_concurrent_refreshes_persist_both_runs_without_duplicate_offers(tmp_path: Path) -> None:
+    cfg = load_config()
+    db_file = tmp_path / "concurrent.duckdb"
+    shopping_date = date(2026, 12, 10)
+    offers, runs = run_fixture_pull(cfg, shopping_date)
+    ready = Barrier(2)
+
+    def save(run_id: str) -> None:
+        with GroceryStorage(db_file) as st:
+            ready.wait(timeout=5)
+            st.save_snapshot(
+                run_id=run_id,
+                started_at=datetime.now(timezone.utc),
+                shopping_date=shopping_date,
+                snapshot_week=shopping_date.isoformat(),
+                postal_code="H7X4C9",
+                mode="fixture",
+                offers=offers,
+                source_runs=runs,
+            )
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        list(executor.map(save, ("refresh-1", "refresh-2")))
+
+    with GroceryStorage(db_file) as st:
+        assert st.count_observations() == len({offer.observation_key for offer in offers})
+        assert st.conn.execute("SELECT COUNT(*) FROM scrape_runs").fetchone() == (2,)
 
 
 def test_failed_source_does_not_destroy_existing_good_data(tmp_path: Path) -> None:

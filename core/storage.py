@@ -4,13 +4,20 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
+from threading import Lock
 
 import duckdb
 
 from core.models import HistoricalLowStats, NormalizedOffer, SourceRunRecord, thursday_snapshot_week
+
+
+# Dashboard requests use separate connections in the same process.
+_write_lock = Lock()
 
 
 class GroceryStorage:
@@ -20,7 +27,8 @@ class GroceryStorage:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.conn = duckdb.connect(str(self.db_path))
-        self._init_schema()
+        with _write_lock:
+            self._init_schema()
 
     def close(self) -> None:
         self.conn.close()
@@ -30,6 +38,18 @@ class GroceryStorage:
 
     def __exit__(self, *args: object) -> None:
         self.close()
+
+    @contextmanager
+    def _write_transaction(self) -> Iterator[None]:
+        with _write_lock:
+            self.conn.execute("BEGIN TRANSACTION")
+            try:
+                yield
+            except Exception:
+                self.conn.execute("ROLLBACK")
+                raise
+            else:
+                self.conn.execute("COMMIT")
 
     def _init_schema(self) -> None:
         self.conn.execute(
@@ -158,8 +178,7 @@ class GroceryStorage:
         any_ok = any(r.status in ("success", "partial") for r in source_runs)
         overall_status = "partial" if any_failed and any_ok else "failed" if any_failed and not any_ok else "success"
 
-        self.conn.execute("BEGIN TRANSACTION")
-        try:
+        with self._write_transaction():
             self.conn.execute(
                 """
                 INSERT INTO scrape_runs (run_id, started_at, finished_at, shopping_date, snapshot_week, postal_code, mode, status)
@@ -303,15 +322,10 @@ class GroceryStorage:
                         json.dumps(off.raw_payload, ensure_ascii=False),
                     ],
                 )
-            self.conn.execute("COMMIT")
-        except Exception:
-            self.conn.execute("ROLLBACK")
-            raise
 
     def save_baselines(self, baseline_offers: list[NormalizedOffer]) -> None:
         """Persist dated independent-store baselines atomically with stable keys."""
-        self.conn.execute("BEGIN TRANSACTION")
-        try:
+        with self._write_transaction():
             for off in baseline_offers:
                 obs_date_str = str(off.raw_payload.get("observed_date") or off.observed_at.date().isoformat())
                 raw_k = f"{off.branch_id or ''}|{off.sku_key}|{obs_date_str}|{off.raw_name}"
@@ -349,10 +363,6 @@ class GroceryStorage:
                         off.raw_name,
                     ],
                 )
-            self.conn.execute("COMMIT")
-        except Exception:
-            self.conn.execute("ROLLBACK")
-            raise
 
     def count_observations(self, snapshot_week: str | None = None) -> int:
         if snapshot_week:
