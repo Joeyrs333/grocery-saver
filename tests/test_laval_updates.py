@@ -68,6 +68,10 @@ def test_laval_branches_configured_and_bonanza_tnt_flagged_outside_laval() -> No
         "euromarche_bellerose_laval",
         "club_entrepot_laval",
         "costco_laval_505",
+        "col_fax_laval",
+        "tigre_geant_laval_207",
+        "metro_laval_ouest_123",
+        "superc_dagenais_554",
     ):
         assert expected in branch_ids
 

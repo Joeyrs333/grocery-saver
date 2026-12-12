@@ -302,3 +302,47 @@ branches:
     enabled: true
     local_laval: true
     verified_laval: true
+
+  - branch_id: "col_fax_laval"
+    banner: "Grand Marché Col-Fax"
+    name: "Grand Marché Col-Fax Laval"
+    address: "3699, autoroute 440 Ouest, Laval, QC"
+    postal_code: "H7P 5P6"
+    store_id: "col-fax-laval"
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "tigre_geant_laval_207"
+    banner: "Tigre Géant"
+    name: "Tigre Géant Laval Curé-Labelle (#00207)"
+    address: "1001, boul. Curé-Labelle, Laval, QC"
+    postal_code: "H7V 2V5"
+    store_id: "00207"
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "metro_laval_ouest_123"
+    banner: "Metro"
+    name: "Metro Marché Laval-Ouest (#123)"
+    address: "6155, boul. Arthur-Sauvé, Laval, QC"
+    postal_code: "H7R 3X8"
+    store_id: "123"
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true
+
+  - branch_id: "superc_dagenais_554"
+    banner: "Super C"
+    name: "Super C Dagenais Fabreville (#554)"
+    address: "3850, boul. Dagenais Ouest, Laval, QC"
+    postal_code: "H7P 1W1"
+    store_id: "554"
+    catalog_adapter: "flipp_only"
+    enabled: true
+    local_laval: true
+    verified_laval: true

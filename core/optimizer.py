@@ -242,6 +242,10 @@ def _canonical_banner(name: str) -> str:
         return "euromarche"
     if "costco" in na:
         return "costco"
+    if "col-fax" in na or "colfax" in na:
+        return "colfax"
+    if "tigregeant" in na or "gianttiger" in na:
+        return "tigregeant"
     if "bonanza" in na:
         return "bonanza"
     if na in ("t&t", "t&tsupermarket", "tandt", "ttsupermarket", "tnt"):
